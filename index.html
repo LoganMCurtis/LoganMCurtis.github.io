@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Logan Curtis — Game Producer</title>
+<meta name="description" content="Logan Curtis — game producer and 3D artist. Selected projects, about, and contact.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ff4d3d'/%3E%3Cpath d='M20 12h11v31h16v9H20z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident, warm, studio-made; a producer who can also build.
+   IDEA: a game's press kit / title screen — each section is its own "level" with its own palette.
+   PICTURE: Logan's portrait on the title screen, then real game art on every card.
+   COLOUR and TYPE: ink hero, black projects, warm paper about, coral contact; Archivo expanded + Inter.
+   LAYOUT: fixed header; one long scroll; the background shifts colour as each section arrives. */
+:root{
+  --coral:#ff4d3d; --coral-d:#e23a2b;
+  --ink:#0b0c10; --black:#0e0f13; --paper:#f3efe7; --panel:#17181d;
+  --bg:var(--ink); --fg:#f4f2ee; --mut:rgba(244,242,238,.66); --line:rgba(244,242,238,.14);
+  --hdr:rgba(11,12,16,.72);
+  color-scheme:dark;
+}
+body.t-paper{--bg:var(--paper);--fg:#15161a;--mut:rgba(21,22,26,.66);--line:rgba(21,22,26,.14);--hdr:rgba(243,239,231,.8)}
+body.t-black{--bg:var(--black);--hdr:rgba(14,15,19,.75)}
+body.t-coral{--bg:var(--coral);--fg:#fff;--mut:rgba(255,255,255,.82);--line:rgba(255,255,255,.3);--hdr:rgba(255,77,61,.82)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 Inter,system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:clip;transition:background-color .7s ease,color .7s ease}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;font-stretch:118%;line-height:1.05;margin:0;text-wrap:balance}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,18px)}
+.btn{display:inline-flex;align-items:center;gap:.5em;min-height:46px;padding:0 22px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;border:1.5px solid currentColor;background:none;color:inherit;cursor:pointer;transition:transform .2s,background .2s,color .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.solid{background:var(--coral);border-color:var(--coral);color:#fff}
+.btn.solid:hover{background:var(--coral-d);border-color:var(--coral-d)}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+
+/* Header */
+header{position:fixed;inset:0 0 auto;z-index:50;background:var(--hdr);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);transition:background-color .7s,border-color .7s}
+.bar{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:600;font-size:17px;white-space:nowrap}
+.logo{width:40px;height:40px;border-radius:11px;background:var(--coral);display:grid;place-items:center;flex:none;box-shadow:0 4px 14px rgba(255,77,61,.35)}
+body.t-coral .logo{background:#fff}
+body.t-coral .logo path{fill:var(--coral)}
+nav{display:flex;gap:4px}
+nav a{text-decoration:none;font-weight:500;font-size:15px;padding:10px 14px;border-radius:999px;color:var(--mut);transition:color .2s,background .2s}
+nav a:hover{color:var(--fg)}
+nav a.on{color:var(--fg);background:var(--line)}
+
+/* Hero */
+#home{position:relative;min-height:100svh;display:flex;align-items:center;padding:110px 0 70px;overflow:hidden;isolation:isolate}
+#home::before{content:"";position:absolute;inset:-10%;z-index:-2;background:url(media/me/me_smiling_awayfromcamera.jpg) center 30%/cover;filter:blur(60px) saturate(1.3);opacity:.28}
+#home::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(60% 70% at 80% 40%,rgba(255,77,61,.22),transparent 70%),linear-gradient(180deg,rgba(11,12,16,.2),var(--ink) 92%)}
+.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(28px,5vw,72px);align-items:center}
+.kick{font-size:15px;font-weight:500;color:var(--mut);margin:0 0 18px;display:flex;align-items:center;gap:10px}
+.kick::before{content:"";width:28px;height:2px;background:var(--coral)}
+.name{font-size:clamp(56px,10.5vw,148px);font-weight:900;font-stretch:125%;letter-spacing:-.02em;line-height:.9;text-transform:uppercase}
+.name span{display:block;color:transparent;-webkit-text-stroke:2px var(--fg)}
+.role{font-size:clamp(20px,2.4vw,28px);font-weight:600;font-family:Archivo,sans-serif;margin:24px 0 14px}
+.role b{color:var(--coral);font-weight:700}
+.lede{font-size:17px;color:var(--mut);max-width:58ch;margin:0 0 30px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.portrait{position:relative;aspect-ratio:4/5;border-radius:22px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.55);transform:rotate(2deg)}
+.portrait img{width:100%;height:100%;object-fit:cover;object-position:center 25%}
+.portrait::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.stats{display:flex;flex-wrap:wrap;gap:12px 36px;margin-top:44px;padding-top:24px;border-top:1px solid var(--line)}
+.stats div{font-size:14px;color:var(--mut)}
+.stats b{display:block;font-family:Archivo,sans-serif;font-stretch:120%;font-size:30px;color:var(--fg);line-height:1.1}
+.cue{position:absolute;left:50%;bottom:22px;translate:-50% 0;font-size:13px;color:var(--mut);text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:6px}
+.cue i{width:2px;height:34px;background:linear-gradient(var(--coral),transparent);animation:cue 1.8s infinite}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* Sections */
+section.band{padding:clamp(80px,10vw,140px) 0}
+.shead{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px 40px;margin-bottom:clamp(32px,5vw,56px)}
+.shead h2{font-size:clamp(40px,6.4vw,84px);font-weight:900;text-transform:uppercase;letter-spacing:-.01em}
+.shead p{color:var(--mut);max-width:44ch;margin:0}
+
+/* Project cards */
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,26px)}
+.card{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;border-radius:18px;background:var(--panel);border:1px solid rgba(255,255,255,.07);overflow:hidden;transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .3s,box-shadow .35s}
+.card:hover,.card:focus-visible{transform:translateY(-6px);border-color:rgba(255,77,61,.6);box-shadow:0 24px 50px rgba(0,0,0,.5)}
+.card:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.thumb{position:relative;aspect-ratio:16/10;overflow:hidden;background:#222}
+.thumb img{position:relative;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.thumb.fit::before{content:"";position:absolute;inset:-20px;background:var(--bgi) center/cover;filter:blur(22px) brightness(.55) saturate(1.2)}
+.thumb.fit img{object-fit:contain}
+.card:hover .thumb img{transform:scale(1.06)}
+.thumb .open{position:absolute;right:12px;bottom:12px;background:rgba(11,12,16,.75);backdrop-filter:blur(6px);color:#fff;font-size:13px;font-weight:600;padding:7px 12px;border-radius:999px;opacity:0;translate:0 6px;transition:.3s}
+.card:hover .open,.card:focus-visible .open{opacity:1;translate:0 0}
+.meta{padding:18px 20px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
+.meta h3{font-size:24px;font-weight:800;color:#f4f2ee}
+.meta .r{color:var(--coral);font-weight:600;font-size:15px}
+.meta .row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:auto;padding-top:14px;border-top:1px solid rgba(255,255,255,.08);font-size:14px;color:rgba(244,242,238,.7)}
+.eng{display:flex;align-items:center;gap:8px}
+.ico{width:26px;height:26px;border-radius:7px;background:#fff;display:grid;place-items:center;flex:none;overflow:hidden}
+.ico img{width:20px;height:20px;object-fit:contain}
+.ico.txt{font:800 11px Archivo,sans-serif;color:#111}
+.yr{font-variant-numeric:tabular-nums;font-weight:600;color:#f4f2ee}
+
+/* Modal */
+.modal{position:fixed;inset:0;z-index:100;display:none;align-items:flex-start;justify-content:center;padding:clamp(0px,3vw,40px);background:rgba(5,6,8,.78);backdrop-filter:blur(8px)}
+.modal.show{display:flex;animation:fade .25s ease}
+@keyframes fade{from{opacity:0}}
+.sheet{position:relative;width:min(1000px,100%);max-height:100%;overflow-y:auto;overscroll-behavior:contain;background:var(--panel);color:#f4f2ee;border-radius:22px;border:1px solid rgba(255,255,255,.1);box-shadow:0 40px 100px rgba(0,0,0,.6);animation:rise .35s cubic-bezier(.2,.7,.2,1)}
+@keyframes rise{from{transform:translateY(24px);opacity:.4}}
+.x{position:sticky;top:14px;float:right;margin:14px 14px -58px 0;z-index:3;width:44px;height:44px;border-radius:50%;border:0;background:rgba(11,12,16,.8);color:#fff;font-size:24px;line-height:1;cursor:pointer;backdrop-filter:blur(6px)}
+.x:hover{background:var(--coral)}
+.mhead{padding:clamp(26px,4vw,44px) clamp(20px,4vw,44px) 0}
+.mhead .ctx{color:var(--coral);font-weight:600;font-size:15px;margin:0 56px 10px 0}
+.mhead h2{font-size:clamp(34px,5vw,58px);font-weight:900;margin-right:50px}
+.mhead .sub{color:rgba(244,242,238,.7);margin:10px 0 0;font-size:17px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:26px 0 0;padding:20px 0;border-block:1px solid rgba(255,255,255,.1)}
+.facts h4{margin:0 0 10px;font-size:13px;font-weight:600;color:rgba(244,242,238,.55)}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{font-size:14px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1)}
+.sw{display:flex;align-items:center;gap:8px;font-size:14px}
+.play{background:var(--coral);border-color:var(--coral);color:#fff}
+.cover{margin:28px clamp(20px,4vw,44px) 0;border-radius:16px;overflow:hidden;background:#0b0c10}
+.cover img{width:100%;max-height:560px;object-fit:contain;margin:0 auto}
+.mbody{padding:28px clamp(20px,4vw,44px) clamp(30px,4vw,44px)}
+.mbody h3{font-size:22px;font-weight:800;margin:34px 0 14px}
+.mbody h3:first-child{margin-top:0}
+.mbody p{margin:0 0 14px;color:rgba(244,242,238,.85);max-width:72ch}
+.mbody ul{margin:0;padding-left:20px;color:rgba(244,242,238,.85)}
+.mbody li{margin:0 0 8px;max-width:70ch}
+.mbody li::marker{color:var(--coral)}
+.gal{columns:2 260px;column-gap:12px}
+.gal button{all:unset;cursor:zoom-in;display:block;margin:0 0 12px;break-inside:avoid;border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,.08)}
+.gal button:focus-visible{outline:3px solid var(--coral)}
+.gal img{width:100%;transition:transform .4s}
+.gal button:hover img{transform:scale(1.03)}
+video{width:100%;border-radius:14px;background:#000;display:block}
+.ytf,.ytw{all:unset;box-sizing:border-box;position:relative;display:block;width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000;cursor:pointer}
+.ytf img{width:100%;height:100%;object-fit:cover;filter:brightness(.6);transition:filter .3s,transform .5s}
+.ytf:hover img{filter:brightness(.75);transform:scale(1.02)}
+.ytf:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.ytp{position:absolute;left:50%;top:50%;translate:-50% -50%;width:76px;height:76px;border-radius:50%;background:var(--coral);display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.5);transition:transform .25s}
+.ytf:hover .ytp{transform:scale(1.08)}
+.ytl{position:absolute;left:0;right:0;bottom:18px;text-align:center;font-weight:600;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.8)}
+.ytw iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.ytlink{margin:10px 0 0!important;font-size:14px}
+.ytlink a{color:rgba(244,242,238,.7)}
+.mnav{display:flex;justify-content:space-between;gap:12px;padding:20px clamp(20px,4vw,44px) 30px;border-top:1px solid rgba(255,255,255,.1)}
+.mnav button{all:unset;cursor:pointer;font-weight:600;font-size:15px;padding:10px 4px;color:rgba(244,242,238,.75)}
+.mnav button:hover{color:var(--coral)}
+.mnav span{display:block;font-size:13px;font-weight:500;color:rgba(244,242,238,.5)}
+.mnav button:last-child{text-align:right}
+
+/* Lightbox */
+.lb{position:fixed;inset:0;z-index:120;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.92)}
+.lb.show{display:flex}
+.lb img{max-width:92vw;max-height:86vh;border-radius:10px}
+.lb button{position:absolute;width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:24px;cursor:pointer}
+.lb button:hover{background:var(--coral)}
+.lb .lc{top:18px;right:18px}.lb .lp{left:18px;top:50%;translate:0 -50%}.lb .ln{right:18px;top:50%;translate:0 -50%}
+.lb .cnt{position:absolute;bottom:18px;left:50%;translate:-50% 0;color:#ccc;font-size:14px}
+
+/* About */
+.about{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(30px,5vw,70px);align-items:start}
+.aphoto{border-radius:22px;overflow:hidden;aspect-ratio:4/5;position:sticky;top:96px}
+.aphoto img{width:100%;height:100%;object-fit:cover}
+.about .big{font-family:Archivo,sans-serif;font-stretch:110%;font-size:clamp(22px,2.4vw,30px);line-height:1.3;font-weight:600;margin:0 0 22px}
+.about p{margin:0 0 16px;max-width:64ch}
+.tl{list-style:none;padding:0;margin:34px 0 0;border-top:1px solid var(--line)}
+.tl li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.tl .when{font-size:14px;font-weight:600;color:var(--coral-d);font-variant-numeric:tabular-nums;white-space:nowrap}
+.tl b{display:block}
+.tl span{color:var(--mut);font-size:15px}
+.tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:12px;margin-top:18px}
+.tool{display:flex;flex-direction:column;align-items:center;gap:10px;padding:16px 8px;border-radius:14px;background:#fff;border:1px solid var(--line);font-size:13px;font-weight:500;text-align:center;transition:transform .25s,box-shadow .25s}
+.tool:hover{transform:translateY(-3px);box-shadow:0 12px 24px rgba(0,0,0,.08)}
+.tool img{width:44px;height:44px;object-fit:contain}
+.about h3{font-size:22px;font-weight:800;margin:44px 0 0}
+
+/* Contact */
+#contact{padding:clamp(90px,11vw,150px) 0 40px}
+.cta-big{font-size:clamp(44px,9vw,128px);font-weight:900;font-stretch:125%;text-transform:uppercase;line-height:.92;letter-spacing:-.02em}
+.mail{display:inline-block;margin:34px 0 10px;font-family:Archivo,sans-serif;font-stretch:110%;font-size:clamp(20px,3.2vw,40px);font-weight:700;text-decoration:none;border-bottom:3px solid rgba(255,255,255,.5);overflow-wrap:anywhere}
+.mail:hover{border-color:#fff}
+.mail.phone{display:table;margin-top:6px;font-size:clamp(18px,2.4vw,30px);white-space:nowrap}
+#contact .ctas{margin-top:26px}
+#contact .btn.solid{background:#fff;color:var(--coral);border-color:#fff}
+footer{margin-top:90px;padding-top:22px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:14px;color:var(--mut)}
+
+/* Reveal motion */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:980px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.facts{grid-template-columns:1fr 1fr}}
+@media (max-width:820px){
+  .hero{grid-template-columns:1fr}.portrait{max-width:340px;transform:none;order:-1}
+  .about{grid-template-columns:1fr}.aphoto{position:static;max-width:420px;aspect-ratio:1}
+  .cue{display:none}
+}
+@media (max-width:600px){
+  .grid{grid-template-columns:1fr}.facts{grid-template-columns:1fr}
+  .brand .nm{display:none}nav a{padding:10px 11px}
+  .tl li{grid-template-columns:1fr;gap:4px}
+  .modal{padding:0}.sheet{border-radius:0;min-height:100%}
+  .lb .lp,.lb .ln{top:auto;bottom:12px;translate:none}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#home" aria-label="Logan Curtis — home">
+      <span class="logo"><svg width="22" height="22" viewBox="0 0 64 64" aria-hidden="true"><path d="M14 4h14v44h26v12H14z" fill="#fff"/></svg></span>
+      <span class="nm">Logan Curtis</span>
+    </a>
+    <nav aria-label="Main">
+      <a href="#home" data-s="home">Home</a>
+      <a href="#projects" data-s="projects">Projects</a>
+      <a href="#contact" data-s="about">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section id="home" data-theme="ink">
+  <div class="wrap hero">
+    <div>
+      <p class="kick">Salt Lake City, Utah</p>
+      <h1 class="name">Logan<span>Curtis</span></h1>
+      <p class="role"><b>Game Producer</b> &amp; 3D Artist</p>
+      <p class="lede">I lead small, multidisciplinary game teams — and when a team needs a better pipeline or a tool to stay on track, I build it. Currently in the University of Utah's MEAE Game Production track, working toward a Technical Producer role.</p>
+      <div class="ctas">
+        <a class="btn solid" href="#projects">View projects</a>
+        <a class="btn" href="Logan_Curtis_Resume.pdf" target="_blank" rel="noopener">Résumé</a>
+        <a class="btn" href="https://www.linkedin.com/in/logan-curtis-72a133220/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+      <div class="stats">
+        <div><b>5</b>games produced</div>
+        <div><b>5</b>published on Steam &amp; itch.io</div>
+        <div><b>MEAE '28</b>Game Production track</div>
+      </div>
+    </div>
+    <div class="portrait"><img src="media/me/me_smiling_awayfromcamera.jpg" alt="Logan Curtis smiling, seated outdoors"></div>
+  </div>
+</section>
+
+<section id="projects" class="band" data-theme="black">
+  <div class="wrap">
+    <div class="shead rv">
+      <h2>Selected<br>Projects</h2>
+      <p>Shipped games, rapid prototypes and production tools. Click any project for the full breakdown — description, screenshots and video.</p>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section id="about" class="band" data-theme="paper">
+  <div class="wrap">
+    <div class="shead rv"><h2>About Me</h2></div>
+    <div class="about">
+      <div class="aphoto rv"><img src="media/me/me_bench.jpg" alt="Logan Curtis sitting on a park bench" loading="lazy"></div>
+      <div class="rv">
+        <p class="big">I got into production because I saw what happens to a talented team without it — and I want to be the person who keeps the vision clear and the work moving.</p>
+        <p>I earned my B.S. in Games at the University of Utah and I'm now in the Master of Entertainment Arts &amp; Engineering program on the Game Production track. Across five game projects — all five published on Steam and itch.io — I've run meetings, prioritized backlogs and kept milestones on track, while also contributing 3D art, animation and audio.</p>
+        <p>I'm aiming for a Technical Producer role: a producer who can also build. Lately that means production tooling, like a Discord bot that keeps my team's task board, reminders and weekly summaries in one place, so I spend less time on admin and more time helping the team ship.</p>
+        <ul class="tl">
+          <li><div class="when">2026 – 2028</div><div><b>MEAE, Game Production Track</b><span>University of Utah</span></div></li>
+          <li><div class="when">2023 – 2026</div><div><b>B.S., Division of Games</b><span>University of Utah</span></div></li>
+          <li><div class="when">2025 – Present</div><div><b>Student Advisory Committee</b><span>Liaison between students, faculty and administration; helps organize academic and social initiatives.</span></div></li>
+          <li><div class="when">2024 – Present</div><div><b>Office Assistant, Division of Games</b><span>Lab and classroom builds, student support, and booth operations at events like Silicon Slopes.</span></div></li>
+        </ul>
+        <h3>Tools I work with</h3>
+        <div class="tools" id="tools"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" data-theme="coral">
+  <div class="wrap">
+    <h2 class="cta-big rv">Let's make<br>something.</h2>
+    <a class="mail" href="mailto:Loganmcurtis020@gmail.com">Loganmcurtis020@gmail.com</a>
+    <a class="mail phone" href="tel:+18019109150">(801) 910-9150</a>
+    <div class="ctas">
+      <a class="btn solid" href="https://www.linkedin.com/in/logan-curtis-72a133220/" target="_blank" rel="noopener">Connect on LinkedIn</a>
+      <a class="btn" href="Logan_Curtis_Resume.pdf" target="_blank" rel="noopener">Download résumé</a>
+    </div>
+    <footer><span>© 2026 Logan Curtis</span><a href="#home">Back to top ↑</a></footer>
+  </div>
+</section>
+</main>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt">
+  <div class="sheet" id="sheet"></div>
+</div>
+<div class="lb" id="lb" role="dialog" aria-label="Image viewer">
+  <img id="lbimg" alt="">
+  <button class="lc" aria-label="Close">×</button><button class="lp" aria-label="Previous image">‹</button><button class="ln" aria-label="Next image">›</button>
+  <div class="cnt" id="lbcnt"></div>
+</div>
+
+<script>
+{
+/* ============ EDIT YOUR PROJECTS HERE ============
+   Order here = order on the page. Images go top-to-bottom in the window:
+   description → gallery → video (video is optional). */
+const I = n => `media/icons/${n}.png`;
+const ENG = {
+  unreal:{name:'Unreal Engine',icon:I('unreal')}, unity:{name:'Unity',icon:I('unity')},
+  godot:{name:'Godot',icon:I('godot_png')}, gamemaker:{name:'GameMaker',txt:'GM'},
+  discord:{name:'Discord',txt:'DC'}, obsidian:{name:'Obsidian',icon:I('obsidian')},
+  claude:{name:'Claude Code',icon:I('claude')}, botstack:{name:'Discord + Obsidian',icon:I('obsidian')}, maya:{name:'Maya',icon:I('maya')}, blender:{name:'Blender',icon:I('blender')}
+};
+const P = [
+ {id:'tide', title:'Tide', ctx:'Undergraduate Capstone · University of Utah', role:'Producer · 3D Artist', year:'2026', engine:'unreal',
+  card:'media/tide/cover.jpg', pos:'center', fit:'contain', cover:'media/tide/cover.jpg',
+  tags:['Tower Defense','Third-Person','Multiplayer','Capstone'], software:['unreal'],
+  link:{label:'View on Steam',url:'https://store.steampowered.com/app/4442260/Tide/'},
+  desc:['Tide is a fast-paced third-person tower defense game with multiplayer. You play as a pirate guarding a treasure hoard, fighting on the ground alongside the towers you place as waves of enemies grow stronger.',
+        'The twist is how you get your defenses: towers come from a randomized, gacha-style shop, so you can\'t rely on upgrading the same build every match — each run asks you to adapt to what you roll. Tide was our undergraduate capstone and is published on Steam.'],
+  did:['Ran team meetings and kept the task list prioritized around each milestone','Created 3D art for the game'],
+  video:{src:'media/tide/trailer.mp4',poster:'media/tide/trailer-poster.jpg',label:'Trailer'},
+  gallery:['tide/key','tide/shot6','tide/shot4','tide/shot1','tide/shot9','tide/shot7','tide/shot11','tide/shot12','tide/shot2','tide/win','tide/lose'].map(s=>`media/${s}.jpg`)},
+ {id:'production-bot', title:'Production Bot', ctx:'Production tool · Built for my grad project teams', role:'Solo — Design & Development', year:'2026', engine:'botstack',
+  card:'media/prodbot/cover.jpg', pos:'center', fit:'contain', cover:'media/prodbot/cover.jpg',
+  tags:['Production Tool','Automation','Discord Bot'], software:['discord','obsidian','claude'],
+  desc:['A Discord bot I built to take routine production admin off my plate. My team\'s tasks live on an Obsidian Kanban board as the single source of truth, and the bot brings that board into Discord, where the team already talks.',
+        'Every day it posts a digest of overdue, unclaimed and upcoming tasks; every week it posts team and per-person progress summaries. Teammates get their own task list, can mark work done or ask for an extension, and I approve or deny requests with one click. The bot is read-only by design — only I edit the board, so nothing critical changes without a human in the loop.'],
+  did:['Designed the workflow around how my team already communicates (Discord) instead of adding another app','Built and maintain the bot; in active use on my current prototype team'],
+  gallery:['dailysummary','weeklysummary','obsidian','taskapproval','personview','taskextension'].map(s=>`media/prodbot/${s}.jpg`)},
+ {id:'kuebiko', title:'Kuebiko: Feed the Turtle', ctx:'Rapid Prototype II · GAMES 6100', role:'Producer · Artist', year:'2026', engine:'unreal',
+  card:'media/kuebiko/key.jpg', pos:'center', cover:'media/kuebiko/key.jpg',
+  tags:['VR','Rapid Prototype','Underwater'], software:['unreal'],
+  link:{label:'Play on itch.io',url:'https://wolverine02725.itch.io/kuebi'},
+  desc:['Kuebiko is a VR prototype set in a hand-painted ocean. You play as a sea turtle drifting through the reef, steering with the controller and eating jellyfish to stay fed.',
+        'It was built in a short rapid-prototyping cycle in my first semester of grad school, with the team working from pitch to playable build in a few weeks.'],
+  did:['Produced the team through the prototype cycle — scope, schedule and deliverables','Contributed art, including key art for the game'],
+  gallery:['gp_1','gp_2','gp_4','gp_3','shot2','shot1'].map(s=>`media/kuebiko/${s}.jpg`),
+  video:{src:'media/kuebiko/gameplay.mp4',poster:'media/kuebiko/gameplay-poster.jpg',label:'Gameplay'}},
+ {id:'cheese-hunter', title:'Cheese Hunter', ctx:'Rapid Prototype I · GAMES 6100', role:'Producer · Audio', year:'2026', engine:'unity',
+  card:'media/cheese/cover.jpg', pos:'center', fit:'contain', cover:'media/cheese/cover.jpg',
+  tags:['Platformer','Tablet','Tilt Controls','Rapid Prototype'], software:['unity'],
+  link:{label:'Play on itch.io',url:'https://numa3.itch.io/cheesehunter'},
+  desc:['A tablet platformer where you tilt the device to guide a hungry mouse through a kitchen cellar. Jump obstacles to earn points, grab items to heal, dodge whatever comes rolling your way, and chase the highest score.',
+        'Cheese Hunter was the first rapid prototype of my graduate program, built in Unity with tilt controls designed around the tablet.'],
+  did:['Produced the team through the prototype cycle — scope, schedule and deliverables','Handled the game\'s audio'],
+  gallery:['shot1','shot2','shot3'].map(s=>`media/cheese/${s}.jpg`),
+  video:{src:'media/cheese/gameplay.mp4',poster:'media/cheese/gameplay-poster.jpg',label:'Gameplay'}},
+ {id:'inner-abyss', title:'Inner Abyss', ctx:'Narrative platformer', role:'Producer', year:'2025', engine:'gamemaker',
+  card:'media/abyss/start.jpg', pos:'center', cover:'media/abyss/start.jpg',
+  tags:['Narrative','Platformer','Pixel Art','Mental Health'], software:['gamemaker'],
+  link:{label:'Play on itch.io',url:'https://wolverine02725.itch.io/inner-abyss'},
+  desc:['Inner Abyss is a short pixel-art platformer about living with depression. The player moves between everyday scenes — a school courtyard, a running track — and darker inner spaces, holding on to a fragile meter of hope along the way.',
+        'Choices and setbacks lead to different endings, and the game closes on a quiet note about trying to put yourself back together.'],
+  did:['Producer on the team'],
+  gallery:['social_interactions','run','doors','drown','end_good','end_bad'].map(s=>`media/abyss/${s}.jpg`),
+  video:{src:'media/abyss/trailer.mp4',poster:'media/abyss/trailer-poster.jpg',label:'Trailer'}},
+ {id:'project-logos', title:'Project Logos', ctx:'Traditional Game Development course · Team of six', role:'3D Artist · Animator', year:'2024', engine:'unity',
+  card:'media/logos/cover.jpg', pos:'center', cover:'media/logos/cover.jpg',
+  tags:['First-Person','Shooter','Cyberspace'], software:['unity'],
+  link:{label:'Play on itch.io',url:'https://wolverine02725.itch.io/project-logos-2024'},
+  desc:['Sit down at a computer, crack the SPYDR program\'s key — and get pulled into cyberspace. Project Logos is a first-person shooter set inside a glowing red circuit board, where you fight your way to the core and destroy it before escaping through the portal below.'],
+  did:['Created and animated 3D assets for the game'],
+  gallery:['start_screen','game_image_1','game_image_3','game_image_4','core','game_image_2','credits'].map(s=>`media/logos/${s}.jpg`)}
+];
+const TOOLS = [['Unreal Engine','unreal'],['Unity','unity'],['Godot','godot_png'],['Blender','blender'],['Maya','maya'],['Jira','jira'],['Miro','miro'],['Obsidian','obsidian'],['Excel','excel'],['Microsoft 365','microsoft_suite'],['Claude','claude']];
+/* ================================================= */
+
+const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* YouTube: click-to-play (loads the player only when clicked). Inside a framed preview, opens YouTube instead. */
+const framed = (()=>{try{return window.self!==window.top}catch(e){return true}})();
+const yt = v => { const url=`https://www.youtube.com/watch?v=${v.youtube}`;
+  return `<${framed?`a href="${url}" target="_blank" rel="noopener"`:`button data-yt="${v.youtube}"`} class="ytf" aria-label="Play ${esc(v.label)}"><img src="${v.poster}" alt="" loading="lazy"><span class="ytp"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M8 5v14l11-7z" fill="#fff"/></svg></span><span class="ytl">${framed?'Watch on YouTube ↗':'Play '+esc(v.label.toLowerCase())}</span></${framed?'a':'button'}>
+  <p class="ytlink"><a href="${url}" target="_blank" rel="noopener">Watch on YouTube ↗</a></p>`; };
+const ico = k => { const e=ENG[k]; return e.icon ? `<span class="ico"><img src="${e.icon}" alt=""></span>` : `<span class="ico txt">${esc(e.txt)}</span>`; };
+
+document.getElementById('grid').innerHTML = P.map((p,i)=>`
+  <button class="card rv" data-i="${i}" aria-label="Open ${esc(p.title)} details">
+    <div class="thumb${p.fit?' fit':''}" style="--bgi:url('${p.card}')"><img src="${p.card}" alt="" loading="lazy" style="object-position:${p.pos}"><span class="open">View project ↗</span></div>
+    <div class="meta"><h3>${esc(p.title)}</h3><div class="r">${esc(p.role)}</div>
+      <div class="row"><span class="eng">${ico(p.engine)}${esc(ENG[p.engine].name)}</span><span class="yr">${esc(p.year)}</span></div></div>
+  </button>`).join('');
+document.getElementById('tools').innerHTML = TOOLS.map(([n,f])=>`<div class="tool"><img src="media/icons/${f}.png" alt="" loading="lazy">${esc(n)}</div>`).join('');
+
+/* Modal */
+const modal=document.getElementById('modal'), sheet=document.getElementById('sheet');
+let cur=-1, lastFocus=null;
+function render(i){
+  const p=P[i], prev=P[(i+P.length-1)%P.length], next=P[(i+1)%P.length];
+  sheet.innerHTML=`
+   <button class="x" aria-label="Close">×</button>
+   <div class="mhead"><p class="ctx">${esc(p.ctx)}</p><h2 id="mt">${esc(p.title)}</h2><p class="sub">${esc(p.role)} · ${esc(p.year)}</p>
+    <div class="facts">
+      <div><h4>Tags</h4><div class="pills">${p.tags.map(t=>`<span class="pill">${esc(t)}</span>`).join('')}</div></div>
+      <div><h4>Software</h4><div class="pills">${p.software.map(k=>`<span class="sw">${ico(k)}${esc(ENG[k].name)}</span>`).join('')}</div></div>
+      <div><h4>Play / Link</h4>${p.link?`<a class="btn play" href="${p.link.url}" target="_blank" rel="noopener">${esc(p.link.label)} ↗</a>`:`<span class="pill">Internal tool — demo on request</span>`}</div>
+    </div></div>
+   <div class="cover"><img src="${p.cover}" alt="${esc(p.title)} cover art"></div>
+   <div class="mbody">
+     <h3>About the project</h3>${p.desc.map(d=>`<p>${esc(d)}</p>`).join('')}
+     <h3>My role</h3><ul>${p.did.map(d=>`<li>${esc(d)}</li>`).join('')}</ul>
+     <h3>Screenshots</h3><div class="gal">${p.gallery.map((g,k)=>`<button data-k="${k}" aria-label="Enlarge image ${k+1}"><img src="${g}" alt="${esc(p.title)} screenshot ${k+1}" loading="lazy"></button>`).join('')}</div>
+     ${p.video?`<h3>${esc(p.video.label)}</h3>${p.video.youtube?yt(p.video):`<video controls playsinline preload="none" poster="${p.video.poster}"><source src="${p.video.src}" type="video/mp4"></video>`}`:''}
+   </div>
+   <div class="mnav"><button data-go="${(i+P.length-1)%P.length}"><span>← Previous</span>${esc(prev.title)}</button><button data-go="${(i+1)%P.length}"><span>Next →</span>${esc(next.title)}</button></div>`;
+  sheet.scrollTop=0;
+}
+function openP(i,push=true){
+  if(cur<0) lastFocus=document.activeElement;
+  cur=i; render(i); modal.classList.add('show'); document.body.style.overflow='hidden';
+  sheet.querySelector('.x').focus({preventScroll:true});
+  if(push) try{history.replaceState(null,'','#'+P[i].id)}catch(e){}
+}
+function closeP(){
+  if(cur<0) return; modal.classList.remove('show'); document.body.style.overflow='';
+  sheet.querySelectorAll('video').forEach(v=>v.pause()); cur=-1;
+  try{history.replaceState(null,'','#projects')}catch(e){}
+  lastFocus&&lastFocus.focus({preventScroll:true});
+}
+document.getElementById('grid').addEventListener('click',e=>{const c=e.target.closest('.card'); if(c) openP(+c.dataset.i)});
+modal.addEventListener('click',e=>{
+  if(e.target===modal||e.target.closest('.x')) return closeP();
+  const g=e.target.closest('[data-go]'); if(g) return openP(+g.dataset.go);
+  const k=e.target.closest('.gal button'); if(k) return openLB(+k.dataset.k);
+  const y=e.target.closest('[data-yt]'); if(y){ const w=document.createElement('div'); w.className='ytw'; w.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${y.dataset.yt}?autoplay=1&rel=0" title="Trailer" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`; y.replaceWith(w); }
+});
+
+/* Lightbox */
+const lb=document.getElementById('lb'), lbimg=document.getElementById('lbimg'), lbcnt=document.getElementById('lbcnt'); let li=0;
+function showLB(){const g=P[cur].gallery; li=(li+g.length)%g.length; lbimg.src=g[li]; lbimg.alt=P[cur].title+' screenshot '+(li+1); lbcnt.textContent=(li+1)+' / '+g.length}
+function openLB(k){li=k; showLB(); lb.classList.add('show'); lb.querySelector('.lc').focus()}
+function closeLB(){lb.classList.remove('show')}
+lb.addEventListener('click',e=>{ if(e.target.closest('.lp')){li--;showLB()} else if(e.target.closest('.ln')){li++;showLB()} else if(e.target!==lbimg) closeLB(); });
+document.addEventListener('keydown',e=>{
+  if(lb.classList.contains('show')){ if(e.key==='Escape')closeLB(); if(e.key==='ArrowLeft'){li--;showLB()} if(e.key==='ArrowRight'){li++;showLB()} return; }
+  if(cur>=0){ if(e.key==='Escape')closeP();
+    if(e.key==='Tab'){const f=[...sheet.querySelectorAll('button,a,video')]; if(!f.length)return; const a=f[0],z=f[f.length-1];
+      if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()} else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}}
+});
+
+/* Deep links: #tide etc. open that project */
+function fromHash(){const h=location.hash.slice(1); const i=P.findIndex(p=>p.id===h); if(i>=0){document.getElementById('projects').scrollIntoView(); openP(i,false)}}
+window.addEventListener('hashchange',fromHash); fromHash();
+
+/* Section colour shift + active nav */
+const secs=[...document.querySelectorAll('main > section')], links=[...document.querySelectorAll('nav a')];
+const themeObs=new IntersectionObserver(es=>{es.forEach(en=>{ if(!en.isIntersecting) return;
+  const s=en.target; document.body.className='t-'+s.dataset.theme;
+  const key=s.id==='contact'?'about':s.id; links.forEach(a=>a.classList.toggle('on',a.dataset.s===key)); })},{rootMargin:'-45% 0px -50% 0px'});
+secs.forEach(s=>themeObs.observe(s));
+
+/* Reveal on scroll */
+const rvObs=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');rvObs.unobserve(en.target)}}),{rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(el.classList.contains('card')?(i%3)*90:0)+'ms'; rvObs.observe(el)});
+}
+</script>
+</body>
+</html>
