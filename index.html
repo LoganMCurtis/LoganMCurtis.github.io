@@ -63,10 +63,17 @@ nav a.on{color:var(--fg);background:var(--line)}
 .hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(28px,5vw,72px);align-items:center}
 .kick{font-size:15px;font-weight:500;color:var(--mut);margin:0 0 18px;display:flex;align-items:center;gap:10px}
 .kick::before{content:"";width:28px;height:2px;background:var(--coral)}
-.name{font-size:clamp(56px,10.5vw,148px);font-weight:900;font-stretch:125%;letter-spacing:-.02em;line-height:.9;text-transform:uppercase}
+.hero{width:100%}
+.hero>div:first-child{container-type:inline-size}
+.name{font-size:clamp(48px,9vw,148px);font-weight:900;font-stretch:125%;letter-spacing:-.02em;line-height:.9;text-transform:uppercase}
 .name span{display:block;color:transparent;-webkit-text-stroke:2px var(--fg)}
+@supports (font-size:1cqi){.name{font-size:clamp(44px,17cqi,148px)}}  /* size the name to its own column so it never runs under the photo */
 .role{font-size:clamp(20px,2.4vw,28px);font-weight:600;font-family:Archivo,sans-serif;margin:24px 0 14px}
 .role b{color:var(--coral-t);font-weight:700}
+.edu{list-style:none;padding:0;margin:22px 0 0;display:flex;flex-wrap:wrap;gap:10px}
+.edu li{display:flex;flex-direction:column;padding:10px 16px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.04);font-size:14px;line-height:1.35}
+.edu b{font-weight:600;color:var(--fg)}
+.edu span{color:var(--mut)}
 .lede{font-size:17px;color:var(--mut);max-width:58ch;margin:0 0 30px}
 .ctas{display:flex;flex-wrap:wrap;gap:12px}
 .portrait{position:relative;aspect-ratio:4/5;border-radius:22px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.55);transform:rotate(2deg)}
@@ -119,7 +126,7 @@ section.band{padding:clamp(80px,10vw,140px) 0}
 .mhead .ctx{color:var(--coral-t);font-weight:600;font-size:15px;margin:0 56px 10px 0}
 .mhead h2{font-size:clamp(34px,5vw,58px);font-weight:900;margin-right:50px}
 .mhead .sub{color:rgba(244,242,238,.7);margin:10px 0 0;font-size:17px}
-.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:26px 0 0;padding:20px 0;border-block:1px solid rgba(255,255,255,.1)}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin:26px 0 0;padding:20px 0;border-block:1px solid rgba(255,255,255,.1)}
 .facts h4{margin:0 0 10px;font-size:13px;font-weight:600;color:rgba(244,242,238,.55)}
 .pills{display:flex;flex-wrap:wrap;gap:8px}
 .pill{font-size:14px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1)}
@@ -133,8 +140,21 @@ section.band{padding:clamp(80px,10vw,140px) 0}
 .mbody p{margin:0 0 14px;color:rgba(244,242,238,.85);max-width:72ch}
 .mbody ul{margin:0;padding-left:20px;color:rgba(244,242,238,.85)}
 .mbody li{margin:0 0 8px;max-width:70ch}
+.mbody p.pending{color:rgba(244,242,238,.5);font-style:italic}
 .mbody li::marker{color:var(--coral-t)}
 .gal{columns:2 260px;column-gap:12px}
+.samples{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:6px}
+.samples figure{margin:0}.samples figure.wide{grid-column:1/-1}
+.samples button{all:unset;cursor:zoom-in;display:block;border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,.08);background:#0b0c10}
+.samples button:focus-visible{outline:3px solid var(--coral)}
+.samples img{width:100%;max-height:420px;object-fit:contain;transition:transform .4s}
+.samples button:hover img{transform:scale(1.02)}
+.samples figcaption{font-size:14px;color:rgba(244,242,238,.6);margin-top:8px}
+.sheetbox{border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.1);background:#fff;margin:6px 0 16px}
+.sheetbox iframe{display:block;width:100%;height:520px;border:0;background:#fff}
+.sheetbar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;padding:12px 16px;background:#1d1e24;font-size:14px;color:rgba(244,242,238,.7)}
+.sheetbar a{color:#fff;font-weight:600}
+.pill.kind{background:var(--coral);border-color:var(--coral);color:#fff}
 .gal button{all:unset;cursor:zoom-in;display:block;margin:0 0 12px;break-inside:avoid;border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,.08)}
 .gal button:focus-visible{outline:3px solid var(--coral)}
 .gal img{width:100%;transition:transform .4s}
@@ -172,7 +192,7 @@ video{width:100%;border-radius:14px;background:#000;display:block}
 .about .big{font-family:Archivo,sans-serif;font-stretch:110%;font-size:clamp(22px,2.4vw,30px);line-height:1.3;font-weight:600;margin:0 0 22px}
 .about p{margin:0 0 16px;max-width:64ch}
 .tl{list-style:none;padding:0;margin:34px 0 0;border-top:1px solid var(--line)}
-.tl li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.tl li{display:grid;grid-template-columns:180px minmax(0,1fr);align-items:baseline;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
 .tl .when{font-size:14px;font-weight:600;color:var(--coral-d);font-variant-numeric:tabular-nums;white-space:nowrap}
 .tl b{display:block}
 .tl span{color:var(--mut);font-size:15px}
@@ -203,7 +223,8 @@ footer{margin-top:90px;padding-top:22px;border-top:1px solid var(--line);display
   .cue{display:none}
 }
 @media (max-width:600px){
-  .grid{grid-template-columns:1fr}.facts{grid-template-columns:1fr}
+  .grid{grid-template-columns:1fr}.facts{grid-template-columns:1fr}.samples{grid-template-columns:1fr}
+  .sheetbox iframe{height:420px}
   .brand .nm{display:none}nav a{padding:10px 11px}
   .tl li{grid-template-columns:1fr;gap:4px}
   .modal{padding:0}.sheet{border-radius:0;min-height:100%}
@@ -235,7 +256,7 @@ footer{margin-top:90px;padding-top:22px;border-top:1px solid var(--line);display
       <p class="kick">Salt Lake City, Utah</p>
       <h1 class="name">Logan<span>Curtis</span></h1>
       <p class="role"><b>Game Producer</b> &amp; 3D Artist</p>
-      <p class="lede">I lead small, multidisciplinary game teams — and when a team needs a better pipeline or a tool to stay on track, I build it. Currently in the University of Utah's MEAE Game Production track, working toward a Technical Producer role.</p>
+      <p class="lede">I have professional experience leading multidisciplinary game teams of both large and small scale (4–16 members). My approach to production is to increase my own productivity using tools, documentation, and AI to increase the time I have with my team.</p>
       <div class="ctas">
         <a class="btn solid" href="#projects">View projects</a>
         <a class="btn" href="Logan_Curtis_Resume.pdf" target="_blank" rel="noopener">Résumé</a>
@@ -243,9 +264,13 @@ footer{margin-top:90px;padding-top:22px;border-top:1px solid var(--line);display
       </div>
       <div class="stats">
         <div><b>5</b>games produced</div>
-        <div><b>5</b>published on Steam &amp; itch.io</div>
-        <div><b>MEAE '28</b>Game Production track</div>
+        <div><b>1</b>published on Steam</div>
+        <div><b>4</b>published on itch.io</div>
       </div>
+      <ul class="edu">
+        <li><b>B.S. in Games (EAE)</b><span>University of Utah · Completed 2026</span></li>
+        <li><b>MEAE, Game Production</b><span>University of Utah · Expected 2028</span></li>
+      </ul>
     </div>
     <div class="portrait"><img src="media/me/me_smiling_awayfromcamera.jpg" alt="Logan Curtis smiling, seated outdoors"></div>
   </div>
@@ -254,8 +279,8 @@ footer{margin-top:90px;padding-top:22px;border-top:1px solid var(--line);display
 <section id="projects" class="band" data-theme="black">
   <div class="wrap">
     <div class="shead rv">
-      <h2>Selected<br>Projects</h2>
-      <p>Shipped games, rapid prototypes and production tools. Click any project for the full breakdown — description, screenshots and video.</p>
+      <h2>Projects</h2>
+      <p>Below is a list of my shipped games and the production-related tools I have built. Click any project for a full breakdown — description, what I learned, and how I managed each project.</p>
     </div>
     <div class="grid" id="grid"></div>
   </div>
@@ -267,14 +292,15 @@ footer{margin-top:90px;padding-top:22px;border-top:1px solid var(--line);display
     <div class="about">
       <div class="aphoto rv"><img src="media/me/me_bench.jpg" alt="Logan Curtis sitting on a park bench" loading="lazy"></div>
       <div class="rv">
-        <p class="big">I got into production because I saw what happens to a talented team without it — and I want to be the person who keeps the vision clear and the work moving.</p>
-        <p>I earned my B.S. in Games at the University of Utah and I'm now in the Master of Entertainment Arts &amp; Engineering program on the Game Production track. Across five game projects — all five published on Steam and itch.io — I've run meetings, prioritized backlogs and kept milestones on track, while also contributing 3D art, animation and audio.</p>
-        <p>I'm aiming for a Technical Producer role: a producer who can also build. Lately that means production tooling, like a Discord bot that keeps my team's task board, reminders and weekly summaries in one place, so I spend less time on admin and more time helping the team ship.</p>
+        <p class="big">Until recently, production was never a field I actively chased; I kind of just fell into it.</p>
+        <p>By nature, I’m organized, focused, and social, so I naturally fell into the leadership role on all my projects despite wanting to focus on art. In undergrad, I was voted in as my team’s lead producer because of some issues we were facing during development. It was after that point that I found my love for production and decided to pursue the University of Utah’s MEAE Production program.</p>
+        <p>My undergrad was also at the University of Utah, in the Division of Games program. Across both programs, I have released 5 games — one on Steam, the others on itch.io. I’ve run meetings, handled conflicts, and managed tasks and timelines, while also contributing 3D art, animation, audio, rigging, and more.</p>
+        <p>I’m aiming for a Technical Producer role: a producer who can also build and get their hands dirty. On an indie team, this means taking on additional roles like art and design. In a AAA setting, it means creating tools, like my Discord bot that keeps the team’s task board, reminders, and weekly summaries in one place, so I can spend less time on admin and more time helping the team.</p>
         <ul class="tl">
-          <li><div class="when">2026 – 2028</div><div><b>MEAE, Game Production Track</b><span>University of Utah</span></div></li>
-          <li><div class="when">2023 – 2026</div><div><b>B.S., Division of Games</b><span>University of Utah</span></div></li>
-          <li><div class="when">2025 – Present</div><div><b>Student Advisory Committee</b><span>Liaison between students, faculty and administration; helps organize academic and social initiatives.</span></div></li>
-          <li><div class="when">2024 – Present</div><div><b>Office Assistant, Division of Games</b><span>Lab and classroom builds, student support, and booth operations at events like Silicon Slopes.</span></div></li>
+          <li><div class="when">Aug 2026 – May 2028</div><div><b>MEAE, Game Production Track</b><span>University of Utah · Expected graduation May 2028</span></div></li>
+          <li><div class="when">Aug 2022 – May 2026</div><div><b>B.S. in Games (EAE)</b><span>University of Utah · Completed May 2026</span></div></li>
+          <li><div class="when">Aug 2025 – Present</div><div><b>Student Advisory Committee</b><span>Liaison between students, faculty and administration; helps organize academic and social initiatives.</span></div></li>
+          <li><div class="when">Aug 2024 – Present</div><div><b>Office Assistant, Division of Games</b><span>Lab and classroom builds, student support, and booth operations at events like Silicon Slopes.</span></div></li>
         </ul>
         <h3>Tools I work with</h3>
         <div class="tools" id="tools"></div>
@@ -309,65 +335,132 @@ footer{margin-top:90px;padding-top:22px;border-top:1px solid var(--line);display
 <script>
 {
 /* ============ EDIT YOUR PROJECTS HERE ============
-   Order here = order on the page. Images go top-to-bottom in the window:
-   description → gallery → video (video is optional). */
+   Order here = order on the page. Each window shows, top to bottom:
+   facts → cover → sections (heading + paragraphs) → production samples → screenshots → video.
+   A section with no paragraphs is simply left out. */
 const I = n => `media/icons/${n}.png`;
 const ENG = {
   unreal:{name:'Unreal Engine',icon:I('unreal')}, unity:{name:'Unity',icon:I('unity')},
   godot:{name:'Godot',icon:I('godot_png')}, gamemaker:{name:'GameMaker',txt:'GM'},
   discord:{name:'Discord',txt:'DC'}, obsidian:{name:'Obsidian',icon:I('obsidian')},
-  claude:{name:'Claude Code',icon:I('claude')}, botstack:{name:'Discord + Obsidian',icon:I('obsidian')}, maya:{name:'Maya',icon:I('maya')}, blender:{name:'Blender',icon:I('blender')}
+  claude:{name:'Claude Code',icon:I('claude')}, botstack:{name:'Discord + Obsidian',icon:I('obsidian')}, maya:{name:'Maya',icon:I('maya')}, blender:{name:'Blender',icon:I('blender')},
+  gsheets:{name:'Google Sheets',txt:'GS'}, trello:{name:'Trello',txt:'TR'}
 };
 const P = [
- {id:'tide', title:'Tide', ctx:'Undergraduate Capstone · University of Utah', role:'Producer · 3D Artist', year:'2026', engine:'unreal',
+ {id:'tide', title:'Tide', ctx:'Undergraduate capstone · University of Utah', role:'Producer · 3D Artist', year:'2025 – 2026', engine:'unreal',
+  kind:'Studio project', team:'16 developers', time:'10 months',
   card:'media/tide/cover.jpg', pos:'center', fit:'contain', cover:'media/tide/cover.jpg',
-  tags:['Tower Defense','Third-Person','Multiplayer','Capstone'], software:['unreal'],
+  tags:['Tower defense','Third-person','Multiplayer','Gacha'], software:['unreal','gsheets','discord'],
   link:{label:'View on Steam',url:'https://store.steampowered.com/app/4442260/Tide/'},
-  desc:['Tide is a fast-paced third-person tower defense game with multiplayer. You play as a pirate guarding a treasure hoard, fighting on the ground alongside the towers you place as waves of enemies grow stronger.',
-        'The twist is how you get your defenses: towers come from a randomized, gacha-style shop, so you can\'t rely on upgrading the same build every match — each run asks you to adapt to what you roll. Tide was our undergraduate capstone and is published on Steam.'],
-  did:['Ran team meetings and kept the task list prioritized around each milestone','Created 3D art for the game'],
+  sections:[
+   ['About the project',[
+    'Tide is a fast-paced third-person tower defense game with gacha mechanics and multiplayer support. You and your friends play as pirates defending your treasure hoard from waves of vicious sea creatures, fighting alongside the towers you place.',
+    'The unique selling points of our game are the randomized, gacha-style shops, combined with our third-person combat. Traditional tower defense allows players to buy specific towers for upgrading; however, to upgrade towers in our game, you need to gamble to get three matching towers to merge into a higher tier.',
+    'This was a ten-month project, developed with a large team of sixteen developers.']],
+   ['Significance to me',[
+    'In my five years of game development, Tide is easily the most important project for my career. Not because it was the best, but because it went so horrendously bad for three-quarters of its development that I’m pleased I managed to save the project when I did. Curious? Let me tell you a little story about the development of Tide.',
+    'To save you from a long, ranting paper, allow me to break this project down a bit. Trust me, there was a LOT wrong with this project — I would love to talk about it further in an interview.',
+    'All you really need to know is that communication, burnout, missing team members, and fear plagued our team for the majority of our time together. It got so bad that, after beta, our management forced our team to vote for one of us to take the role of producer. We needed someone else besides Steve (our main engineer — not his real name) to lead the project. That person ended up being me.',
+    'Before becoming the producer, this was the state we were in: the project was scheduled to ship after ten months of development, we were in month seven, and our game was still stuck in the “vertical slice” phase. The individual in charge of environment art deleted all of his work for reasons I won’t get into, leaving us with a white-box level, barely finished characters, and three-quarters of the mechanics in place. Our game was behind schedule by a wide margin, and over half my team was gone, with only 5 of 16 members still actively working. Everything was fine… No, everything was NOT fine.',
+    'So, I’m sure you’re wondering: how did I save this project from certain death? The answer: reducing scope, cutting backlog items, and polishing what we already had. I needed to convince our engineer to drop all of his ambitious ideas and focus on polishing the game we already had. We did not have time to make a million tower models for his planned gacha shop system, we couldn’t make more player abilities, and we certainly didn’t have time to add the additional enemy types.',
+    'My first action as our new producer was to collaborate with Steve to see what we could make in the time we had that still fit his original game idea. Because we didn’t have time to fill his gacha-inspired shop with models, we decided on a compromise: adding rarities to the towers we already had. This was a quick solution that added the same variety he wanted. I then cut the different enemy types and player abilities, allowing our artists to focus on the environment and player animations.',
+    'By launch, we managed to create a reduced version of the game we had in mind at the beginning. While the game could have been a lot better than it was, I am satisfied we managed to achieve our original vision. If I could redo this project, I would be the producer from start to finish.']],
+   ['Production experience',[
+    'Tide was my first official experience as a producer. On this project, I created my own task-monitoring sheet in Google Sheets, monitored progress and assigned tasks via Discord, ran team meetings, handled presentations, and created daily and weekly team notes. I also handled publishing and marketing.',
+    'For a first attempt at production, I’m proud of how close I got to actual production pipelines. I had never been taught how producers lead, so I figured it out in the moment. Below are some production snippets.']]],
+  sheet:{label:'Task tracker (Google Sheets)', id:'1qAjni8MC5M1MukCQxaZTkzINArjMRgvSvlsuMw3U91U'},
+  samples:[
+   {src:'media/tide/discord_tasks.jpg', cap:'Assigning tasks to the team in Discord'},
+   {src:'media/tide/steam_launch.jpg', cap:'Announcing the Steam playtest'},
+   {src:'media/tide/report.jpg', cap:'Sprint executive report summary', wide:true}],
   video:{src:'media/tide/trailer.mp4',poster:'media/tide/trailer-poster.jpg',label:'Trailer'},
-  gallery:['tide/key','tide/shot6','tide/shot4','tide/shot1','tide/shot9','tide/shot7','tide/shot11','tide/shot12','tide/shot2','tide/win','tide/lose'].map(s=>`media/${s}.jpg`)},
- {id:'production-bot', title:'Production Bot', ctx:'Production tool · Built for my grad project teams', role:'Solo — Design & Development', year:'2026', engine:'botstack',
+  gallery:['key','shot6','shot1','shot9','shot7','shot11','shot12','shot2'].map(s=>`media/tide/${s}.jpg`)},
+
+ {id:'production-bot', title:'Production Bot', ctx:'Production tool for my own teams', role:'Solo — Design & Development', year:'2026', engine:'botstack',
+  kind:'Personal project', team:'Solo', time:'Built over fall break',
   card:'media/prodbot/cover.jpg', pos:'center', fit:'contain', cover:'media/prodbot/cover.jpg',
-  tags:['Production Tool','Automation','Discord Bot'], software:['discord','obsidian','claude'],
-  desc:['A Discord bot I built to take routine production admin off my plate. My team\'s tasks live on an Obsidian Kanban board as the single source of truth, and the bot brings that board into Discord, where the team already talks.',
-        'Every day it posts a digest of overdue, unclaimed and upcoming tasks; every week it posts team and per-person progress summaries. Teammates get their own task list, can mark work done or ask for an extension, and I approve or deny requests with one click. The bot is read-only by design — only I edit the board, so nothing critical changes without a human in the loop.'],
-  did:['Designed the workflow around how my team already communicates (Discord) instead of adding another app','Built and maintain the bot; in active use on my current prototype team'],
+  tags:['Production tool','Automation','Discord bot'], software:['discord','obsidian','claude'],
+  sections:[
+   ['About the project',[
+    'This is a Discord bot made to assist the “process” side of production. It reads directly from my task board — made in Obsidian — assigns the work via Discord, sends reminders for incomplete tasks, sends notifications for overdue tasks, and provides daily and weekly summaries. I also added a weekly questionnaire function to gauge the vibe of my team.',
+    'When assigned a task, assignees have two options: 1) “Mark as complete,” and 2) “Request an extension.” If they complete a task, they must submit a screenshot or picture of their work, and I can choose to approve or deny it. For extension requests, they can input a new due date, and I can approve it, approve it with a different date, or deny it.',
+    'This was a solo project, developed by me to improve my own production process.']],
+   ['Why I made it',[
+    'Task assignment and regulation are repetitive responsibilities that consume a lot of my time.',
+    'I made this tool because, as I’ve continued to gain experience in production, I’ve noticed that the more time I spend with my team, the more we accomplish. Before my current project, during fall break, I asked myself: how can I get more time with my team without limiting my ability to regulate tasks? The answer I found was automation. I create the tasks, and a bot keeps track of them. Of course, I still keep track of them myself through standups, 1:1s, etc., but now that’s not the main thing I’m doing.']],
+   ['How it was made',[
+    'Before getting into the creation process, I first reflected on the production software I use most often. The main tools I use are Discord for communication and Obsidian for meeting notes and task assignment (kanban-style). I also use Miro, Docs, and Excel; however, those weren’t important for automation.',
+    'After narrowing down the tools, I asked myself: what do I want to automate, and what features are necessary to make this automation as simple and convenient as possible for both me and the team? The answer: task assignment, a way for me to review completed tasks, due-date extensions (in case of emergency), reminders, and summary reports so I don’t have to review the doc every day or week.',
+    'After narrowing these down, I jumped into Claude Code, and together we created and refined the system I’m using today.',
+    'For more information about the tool, please feel free to contact me directly via email or phone.']]],
   gallery:['dailysummary','weeklysummary','obsidian','taskapproval','personview','taskextension'].map(s=>`media/prodbot/${s}.jpg`)},
- {id:'kuebiko', title:'Kuebiko: Feed the Turtle', ctx:'Rapid Prototype II · GAMES 6100', role:'Producer · Artist', year:'2026', engine:'unreal',
+
+ {id:'kuebiko', title:'Kuebiko: Feed the Turtle', ctx:'Rapid prototype · University of Utah MEAE', role:'Producer · Artist', year:'2026', engine:'unreal',
+  kind:'Studio project', team:'7 developers', time:'4 weeks',
   card:'media/kuebiko/key.jpg', pos:'center', cover:'media/kuebiko/key.jpg',
-  tags:['VR','Rapid Prototype','Underwater'], software:['unreal'],
+  tags:['VR','Empathy game','Educational'], software:['unreal','trello'],
   link:{label:'Play on itch.io',url:'https://wolverine02725.itch.io/kuebi'},
-  desc:['Kuebiko is a VR prototype set in a hand-painted ocean. You play as a sea turtle drifting through the reef, steering with the controller and eating jellyfish to stay fed.',
-        'It was built in a short rapid-prototyping cycle in my first semester of grad school, with the team working from pitch to playable build in a few weeks.'],
-  did:['Produced the team through the prototype cycle — scope, schedule and deliverables','Contributed art, including key art for the game'],
+  sections:[
+   ['About the project',[
+    'Kuebiko is a VR empathy game intended to teach children the importance of proper waste disposal — particularly plastics. The game is played from the perspective of a turtle unknowingly killing itself by eating trash that it assumes is food. Unbeknownst to many, turtles are often found eating trash because they confuse it with organisms they commonly eat. For example, to them, trash bags are jellyfish, and bottle caps are clams.',
+    'This was a four-week project, developed with a small team of seven developers.']],
+   ['Significance to me',[
+    'This project was a unique experience for me because we had to pivot partway through due to challenges with our artists.',
+    'A bit of context is needed here: this project was made to fit a random art style that our executives assigned us. Our artists were presented with two challenging styles: Dansaekhwa and minimalism. Neither of them could figure out how to make these styles look good in VR, which consumed two of our four weeks of development time. Additionally, this was their first time working in 3D, so our plans had to change.',
+    'Because it took them so long to find their footing, I, along with our designer, changed our game from “ocean cleanup” to the turtle game you see now, reducing the workload for our artists and maintaining the ocean theme.',
+    'The game went well enough that our executive wanted us to reach out to local aquariums for educational collaborations. We’re currently in contact with the Loveland Living Planet Aquarium, but progress is still pending.']],
+   ['Production experience',[
+    'This project was short, so most of the production work was task tracking and making sure people were getting things done at the right time. I organized the work into sprints so we could playtest early, but the lack of art made this challenging, so I spent a lot of time figuring out how to get our artists on track for launch.',
+    'Production samples can be found below.']]],
+  samples:[{src:'media/kuebiko/trello.jpg', cap:'Sprint board in Trello', wide:true}],
   gallery:['gp_1','gp_2','gp_4','gp_3','shot2','shot1'].map(s=>`media/kuebiko/${s}.jpg`),
   video:{src:'media/kuebiko/gameplay.mp4',poster:'media/kuebiko/gameplay-poster.jpg',label:'Gameplay'}},
- {id:'cheese-hunter', title:'Cheese Hunter', ctx:'Rapid Prototype I · GAMES 6100', role:'Producer · Audio', year:'2026', engine:'unity',
+
+ {id:'cheese-hunter', title:'Cheese Hunter', ctx:'Rapid prototype · University of Utah MEAE', role:'Producer · Audio', year:'2026', engine:'unity',
+  kind:'Studio project', team:'7 developers', time:'2 weeks',
   card:'media/cheese/cover.jpg', pos:'center', fit:'contain', cover:'media/cheese/cover.jpg',
-  tags:['Platformer','Tablet','Tilt Controls','Rapid Prototype'], software:['unity'],
+  tags:['Mobile','Platformer','Gyro tilt','Touch controls'], software:['unity','trello'],
   link:{label:'Play on itch.io',url:'https://numa3.itch.io/cheesehunter'},
-  desc:['A tablet platformer where you tilt the device to guide a hungry mouse through a kitchen cellar. Jump obstacles to earn points, grab items to heal, dodge whatever comes rolling your way, and chase the highest score.',
-        'Cheese Hunter was the first rapid prototype of my graduate program, built in Unity with tilt controls designed around the tablet.'],
-  did:['Produced the team through the prototype cycle — scope, schedule and deliverables','Handled the game\'s audio'],
+  sections:[
+   ['About the project',[
+    'Cheese Hunter is a modern reimagining of the original 1981 Donkey Kong game, featuring modern mobile mechanics such as gyro tilt and touchscreen controls.',
+    'This was a quick two-week project, developed with a small team of seven developers.']],
+   ['Significance to me',[
+    'This project provided a unique production experience: conflict management.',
+    'During the making of this project, we had one teammate (a tech artist) who kept interrupting and disagreeing with our designer. Our designer expressed his discomfort with the tech artist, so I held a 1:1 meeting with the tech artist to see what was going on. As it turned out, he felt like he wasn’t being listened to — particularly by the designer — so he felt the need to interrupt him in order to make his voice heard.',
+    'I had two solutions for this:',
+    'First, I added a backlog to my task sheet for any additional ideas after the MVP was completed. To be honest, none of the backlogged ideas were added to the game. This was more a way for me to show that I listened. It seemed to work, because the tech artist was thankful any time I added his ideas to the list.',
+    'Pending - need to finish writing this']],
+   ['Production experience',['Pending - need to fill this in later']]],
+  samples:[{src:'media/cheese/trello.jpg', cap:'Task board in Trello', wide:true}],
   gallery:['shot1','shot2','shot3'].map(s=>`media/cheese/${s}.jpg`),
   video:{src:'media/cheese/gameplay.mp4',poster:'media/cheese/gameplay-poster.jpg',label:'Gameplay'}},
- {id:'inner-abyss', title:'Inner Abyss', ctx:'Narrative platformer', role:'Producer', year:'2025', engine:'gamemaker',
+
+ {id:'inner-abyss', title:'Inner Abyss', ctx:'University of Utah · Division of Games', role:'Producer · Artist', year:'2025', engine:'gamemaker',
+  kind:'Studio project', team:'4 developers', time:'3 months',
   card:'media/abyss/start.jpg', pos:'center', cover:'media/abyss/start.jpg',
-  tags:['Narrative','Platformer','Pixel Art','Mental Health'], software:['gamemaker'],
+  tags:['Empathy game','Platformer','Pixel art','Mental health'], software:['gamemaker','discord'],
   link:{label:'Play on itch.io',url:'https://wolverine02725.itch.io/inner-abyss'},
-  desc:['Inner Abyss is a short pixel-art platformer about living with depression. The player moves between everyday scenes — a school courtyard, a running track — and darker inner spaces, holding on to a fragile meter of hope along the way.',
-        'Choices and setbacks lead to different endings, and the game closes on a quiet note about trying to put yourself back together.'],
-  did:['Producer on the team'],
+  sections:[
+   ['About the project',[
+    'Inner Abyss is an empathy game intended to help players better understand what it is like to experience depression and anxiety. Each level in the game is a different symptom of depression and anxiety.',
+    'This was a short three-month project, developed with a small team of four developers: three artists and one programmer.']],
+   ['Significance to me',['Pending - need to fill this in later']],
+   ['Production experience',[
+    'Light production work. At the time of making this game, I still primarily considered myself an artist; however, I’m pretty OCD, I’m a social butterfly, and I like to know what’s going on, so I did lead the project from start to finish. I primarily did this through Discord — sending tasks and asking for updates. Unfortunately, this project is so old that I don’t have any production snippets.',
+    'Pending - need to finish writing this']]],
   gallery:['social_interactions','run','doors','drown','end_good','end_bad'].map(s=>`media/abyss/${s}.jpg`),
   video:{src:'media/abyss/trailer.mp4',poster:'media/abyss/trailer-poster.jpg',label:'Trailer'}},
- {id:'project-logos', title:'Project Logos', ctx:'Traditional Game Development course · Team of six', role:'3D Artist · Animator', year:'2024', engine:'unity',
+
+ {id:'project-logos', title:'Project Logos', ctx:'Traditional Game Development course · University of Utah', role:'3D Artist · Animator', year:'2024', engine:'unity',
+  kind:'Studio project', team:'6 developers', time:'',
   card:'media/logos/cover.jpg', pos:'center', cover:'media/logos/cover.jpg',
-  tags:['First-Person','Shooter','Cyberspace'], software:['unity'],
+  tags:['First-person','Shooter','Cyberspace'], software:['unity'],
   link:{label:'Play on itch.io',url:'https://wolverine02725.itch.io/project-logos-2024'},
-  desc:['Sit down at a computer, crack the SPYDR program\'s key — and get pulled into cyberspace. Project Logos is a first-person shooter set inside a glowing red circuit board, where you fight your way to the core and destroy it before escaping through the portal below.'],
-  did:['Created and animated 3D assets for the game'],
+  sections:[
+   ['About the project',['Pending - need to fill this in later']],
+   ['Significance to me',['Pending - need to fill this in later']],
+   ['Production experience',['Pending - need to fill this in later']]],
   gallery:['start_screen','game_image_1','game_image_3','game_image_4','core','game_image_2','credits'].map(s=>`media/logos/${s}.jpg`)}
 ];
 const TOOLS = [['Unreal Engine','unreal'],['Unity','unity'],['Godot','godot_png'],['Blender','blender'],['Maya','maya'],['Jira','jira'],['Miro','miro'],['Obsidian','obsidian'],['Excel','excel'],['Microsoft 365','microsoft_suite'],['Claude','claude']];
@@ -379,6 +472,10 @@ const framed = (()=>{try{return window.self!==window.top}catch(e){return true}})
 const yt = v => { const url=`https://www.youtube.com/watch?v=${v.youtube}`;
   return `<${framed?`a href="${url}" target="_blank" rel="noopener"`:`button data-yt="${v.youtube}"`} class="ytf" aria-label="Play ${esc(v.label)}"><img src="${v.poster}" alt="" loading="lazy"><span class="ytp"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M8 5v14l11-7z" fill="#fff"/></svg></span><span class="ytl">${framed?'Watch on YouTube ↗':'Play '+esc(v.label.toLowerCase())}</span></${framed?'a':'button'}>
   <p class="ytlink"><a href="${url}" target="_blank" rel="noopener">Watch on YouTube ↗</a></p>`; };
+/* Google Sheet embed: an interactive view with its tabs; framed previews block other sites, so they get the link only */
+const sheetBlock = sh => { const url=`https://docs.google.com/spreadsheets/d/${sh.id}/edit?usp=sharing`;
+  return `<div class="sheetbox">${framed?'':`<iframe src="https://docs.google.com/spreadsheets/d/${sh.id}/htmlview?widget=true" title="${esc(sh.label)}" loading="lazy"></iframe>`}
+  <div class="sheetbar"><span>${esc(sh.label)}${framed?'':' · use the tabs at the bottom to switch sheets'}</span><a href="${url}" target="_blank" rel="noopener">Open full sheet ↗</a></div></div>`; };
 const ico = k => { const e=ENG[k]; return e.icon ? `<span class="ico"><img src="${e.icon}" alt=""></span>` : `<span class="ico txt">${esc(e.txt)}</span>`; };
 
 document.getElementById('grid').innerHTML = P.map((p,i)=>`
@@ -398,15 +495,16 @@ function render(i){
    <button class="x" aria-label="Close">×</button>
    <div class="mhead"><p class="ctx">${esc(p.ctx)}</p><h2 id="mt">${esc(p.title)}</h2><p class="sub">${esc(p.role)} · ${esc(p.year)}</p>
     <div class="facts">
+      <div><h4>Project</h4><div class="pills">${[p.kind,p.team,p.time].filter(Boolean).map((t,n)=>`<span class="pill${n?'':' kind'}">${esc(t)}</span>`).join('')}</div></div>
       <div><h4>Tags</h4><div class="pills">${p.tags.map(t=>`<span class="pill">${esc(t)}</span>`).join('')}</div></div>
       <div><h4>Software</h4><div class="pills">${p.software.map(k=>`<span class="sw">${ico(k)}${esc(ENG[k].name)}</span>`).join('')}</div></div>
       <div><h4>Play / Link</h4>${p.link?`<a class="btn play" href="${p.link.url}" target="_blank" rel="noopener">${esc(p.link.label)} ↗</a>`:`<span class="pill">Internal tool — demo on request</span>`}</div>
     </div></div>
    <div class="cover"><img src="${p.cover}" alt="${esc(p.title)} cover art"></div>
    <div class="mbody">
-     <h3>About the project</h3>${p.desc.map(d=>`<p>${esc(d)}</p>`).join('')}
-     <h3>My role</h3><ul>${p.did.map(d=>`<li>${esc(d)}</li>`).join('')}</ul>
-     <h3>Screenshots</h3><div class="gal">${p.gallery.map((g,k)=>`<button data-k="${k}" aria-label="Enlarge image ${k+1}"><img src="${g}" alt="${esc(p.title)} screenshot ${k+1}" loading="lazy"></button>`).join('')}</div>
+     ${p.sections.filter(([,ps])=>ps.length).map(([h,ps])=>`<h3>${esc(h)}</h3>${ps.map(d=>`<p${/^Pending -/.test(d)?' class="pending"':''}>${esc(d)}</p>`).join('')}`).join('')}
+     ${(p.samples||p.sheet)?`<h3>Production samples</h3>${p.sheet?sheetBlock(p.sheet):''}${p.samples?`<div class="samples">${p.samples.map((s,k)=>`<figure class="${s.wide?'wide':''}"><button data-k="${k}" aria-label="Enlarge: ${esc(s.cap)}"><img src="${s.src}" alt="${esc(s.cap)}" loading="lazy"></button><figcaption>${esc(s.cap)}</figcaption></figure>`).join('')}</div>`:''}`:''}
+     <h3>Screenshots</h3><div class="gal">${p.gallery.map((g,k)=>`<button data-k="${k+(p.samples||[]).length}" aria-label="Enlarge image ${k+1}"><img src="${g}" alt="${esc(p.title)} screenshot ${k+1}" loading="lazy"></button>`).join('')}</div>
      ${p.video?`<h3>${esc(p.video.label)}</h3>${p.video.youtube?yt(p.video):`<video controls playsinline preload="none" poster="${p.video.poster}"><source src="${p.video.src}" type="video/mp4"></video>`}`:''}
    </div>
    <div class="mnav"><button data-go="${(i+P.length-1)%P.length}"><span>← Previous</span>${esc(prev.title)}</button><button data-go="${(i+1)%P.length}"><span>Next →</span>${esc(next.title)}</button></div>`;
@@ -428,13 +526,13 @@ document.getElementById('grid').addEventListener('click',e=>{const c=e.target.cl
 modal.addEventListener('click',e=>{
   if(e.target===modal||e.target.closest('.x')) return closeP();
   const g=e.target.closest('[data-go]'); if(g) return openP(+g.dataset.go);
-  const k=e.target.closest('.gal button'); if(k) return openLB(+k.dataset.k);
+  const k=e.target.closest('.gal button,.samples button'); if(k) return openLB(+k.dataset.k);
   const y=e.target.closest('[data-yt]'); if(y){ const w=document.createElement('div'); w.className='ytw'; w.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${y.dataset.yt}?autoplay=1&rel=0" title="Trailer" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`; y.replaceWith(w); }
 });
 
 /* Lightbox */
 const lb=document.getElementById('lb'), lbimg=document.getElementById('lbimg'), lbcnt=document.getElementById('lbcnt'); let li=0;
-function showLB(){const g=P[cur].gallery; li=(li+g.length)%g.length; lbimg.src=g[li]; lbimg.alt=P[cur].title+' screenshot '+(li+1); lbcnt.textContent=(li+1)+' / '+g.length}
+function showLB(){const g=[...(P[cur].samples||[]).map(s=>s.src),...P[cur].gallery]; li=(li+g.length)%g.length; lbimg.src=g[li]; lbimg.alt=P[cur].title+' image '+(li+1); lbcnt.textContent=(li+1)+' / '+g.length}
 function openLB(k){li=k; showLB(); lb.classList.add('show'); lb.querySelector('.lc').focus()}
 function closeLB(){lb.classList.remove('show')}
 lb.addEventListener('click',e=>{ if(e.target.closest('.lp')){li--;showLB()} else if(e.target.closest('.ln')){li++;showLB()} else if(e.target!==lbimg) closeLB(); });
