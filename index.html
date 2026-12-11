@@ -154,6 +154,7 @@ section.band{padding:clamp(80px,10vw,140px) 0}
 .sheetbox iframe{display:block;width:100%;height:520px;border:0;background:#fff}
 .sheetbar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;padding:12px 16px;background:#1d1e24;font-size:14px;color:rgba(244,242,238,.7)}
 .sheetbar a{color:#fff;font-weight:600}
+.nolink{margin:0;font-size:14px;color:rgba(244,242,238,.75);line-height:1.45}
 .pill.kind{background:var(--coral);border-color:var(--coral);color:#fff}
 .gal button{all:unset;cursor:zoom-in;display:block;margin:0 0 12px;break-inside:avoid;border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,.08)}
 .gal button:focus-visible{outline:3px solid var(--coral)}
@@ -376,6 +377,37 @@ const P = [
   video:{src:'media/tide/trailer.mp4',poster:'media/tide/trailer-poster.jpg',label:'Trailer'},
   gallery:['key','shot6','shot1','shot9','shot7','shot11','shot12','shot2'].map(s=>`media/tide/${s}.jpg`)},
 
+ {id:'franken-freaks', title:'Franken Freaks', ctx:'Rapid prototype · University of Utah MEAE', role:'Co-Producer', year:'2026', engine:'unity',
+  kind:'Studio project', team:'15 developers', time:'8 weeks',
+  card:'media/franken/cover.webp', cardbg:'media/franken/cover-still.jpg', pos:'center', fit:'contain', cover:'media/franken/cover.webp',
+  tags:['Holographic display','2 vs 2','Co-op PvP','Local multiplayer'], software:['unity','obsidian','discord'],
+  nolink:'Built for a Voxon holographic display — not publicly playable',
+  sections:[
+   ['About the project',[
+    'Franken Freaks is a four-player, 2 vs 2 cooperative PvP game where players fight using monsters they assemble as a team. Think Build-A-Bear meets Mike Tyson’s Punch-Out!!',
+    'This game was designed to work on a holographic Voxon display.']],
+   ['Significance to me',[
+    'The game was coming along very well. We held multiple playtests, with users generally enjoying the experience we provided; however, our team had one hiccup: our second engineer, who was responsible for the combat section of our game, took too long to develop what the designers envisioned, and he didn’t have time to complete it before launch. Because of this, we were faced with a serious dilemma: we could either continue with the claw mechanic by turning it into a minigame of sorts, or let our other engineer recreate the combat section by themself, as they promised they could.',
+    'We chose to let the other engineer take over and remake the entire combat section, despite all the work our second engineer had already done. According to our first engineer, remaking it was the only option we had, as it would take too long to iterate on the second engineer’s work. So, they managed to recreate it exactly the way our designers wanted, allowing us to showcase our game in full on the scheduled playtest date.',
+    'This was an unfortunate decision we had to make as producers, but it turned out well for the game and the rest of the team.']],
+   ['Production experience',[
+    'Production-wise, this project was a unique experience for me, as it was my first time working with another producer. We both consider ourselves to be more “people” producers, but I am also comfortable with documentation and tracking, so I took more of a “process” role on this project. That being said, my partner was sick for two weeks during development, so I also handled his role for a short time.',
+    'Production-related tasks included task tracking via Obsidian and my Production Bot (see the Production Bot project for more details), managing the timeline, checking in with individual teammates and groups, scheduling meeting times, and organizing team events. Team events were a casual way for us to break down the walls between team members, giving them more confidence to collaborate with one another.']]],
+  samples:[
+   {src:'media/franken/timeline.jpg', cap:'Eight-week milestone plan', wide:true},
+   {src:'media/franken/raci.jpg', cap:'RACI matrix: who owned what', wide:true},
+   {src:'media/franken/discord_weekly.jpg', cap:'Weekly summary to the team', wide:true},
+   {src:'media/franken/discord_playable.jpg', cap:'Planning the first full playthrough'},
+   {src:'media/franken/discord_tasks.jpg', cap:'Last-minute task list before launch'},
+   {src:'media/franken/discord_meeting.jpg', cap:'Scheduling a weekend work day'},
+   {src:'media/franken/discord_break.jpg', cap:'Schedule update over the break'},
+   {src:'media/prodbot/obsidian.jpg', cap:'Task board in Obsidian'},
+   {src:'media/prodbot/taskapproval.jpg', cap:'Reviewing a finished task with Production Bot'},
+   {src:'media/franken/team.jpg', cap:'The Franken Freaks team', wide:true}],
+  gallery:['howtoplay','capture4','capture2','capture3','playtest'].map(s=>`media/franken/${s}.jpg`),
+  video:{src:'media/franken/gameplay.mp4',poster:'media/franken/gameplay-poster.jpg',label:'Gameplay on the Voxon display'},
+  videos:[{src:'media/franken/voxon.mp4',poster:'media/franken/voxon-poster.jpg',label:'Playtesting'},{src:'media/franken/vfx.mp4',poster:'media/franken/vfx-poster.jpg',label:'VFX test'}]},
+
  {id:'production-bot', title:'Production Bot', ctx:'Production tool for my own teams', role:'Solo — Design & Development', year:'2026', engine:'botstack',
   kind:'Personal project', team:'Solo', time:'Built over fall break',
   card:'media/prodbot/cover.jpg', pos:'center', fit:'contain', cover:'media/prodbot/cover.jpg',
@@ -398,7 +430,7 @@ const P = [
  {id:'kuebiko', title:'Kuebiko: Feed the Turtle', ctx:'Rapid prototype · University of Utah MEAE', role:'Producer · Artist', year:'2026', engine:'unreal',
   kind:'Studio project', team:'7 developers', time:'4 weeks',
   card:'media/kuebiko/key.jpg', pos:'center', cover:'media/kuebiko/key.jpg',
-  tags:['VR','Empathy game','Educational'], software:['unreal','trello'],
+  tags:['VR','Serious game','Empathy game','Educational'], software:['unreal','trello'],
   link:{label:'Play on itch.io',url:'https://wolverine02725.itch.io/kuebi'},
   sections:[
    ['About the project',[
@@ -427,11 +459,13 @@ const P = [
     'This was a quick two-week project, developed with a small team of seven developers.']],
    ['Significance to me',[
     'This project provided a unique production experience: conflict management.',
-    'During the making of this project, we had one teammate (a tech artist) who kept interrupting and disagreeing with our designer. Our designer expressed his discomfort with the tech artist, so I held a 1:1 meeting with the tech artist to see what was going on. As it turned out, he felt like he wasn’t being listened to — particularly by the designer — so he felt the need to interrupt him in order to make his voice heard.',
-    'I had two solutions for this:',
-    'First, I added a backlog to my task sheet for any additional ideas after the MVP was completed. To be honest, none of the backlogged ideas were added to the game. This was more a way for me to show that I listened. It seemed to work, because the tech artist was thankful any time I added his ideas to the list.',
-    'Pending - need to finish writing this']],
-   ['Production experience',['Pending - need to fill this in later']]],
+    'The development of Cheese Hunter was fairly smooth; however, there was a minor conflict between two team members that I had to solve. As all producers know, we kind of act as our team’s HR and pseudo-therapist. This was my first experience as our team’s HR.',
+    'The issue was very minor. Our designer told me that one of our technical artists was hard to work with because he kept interrupting and presenting his own ideas without hearing him out first. To solve this, I pulled the technical artist aside and politely explained the importance of team etiquette. He told me that he didn’t feel listened to either, and that he thought none of his designs would make it into the game. I told him that if he felt our designer wasn’t listening to his ideas, he was free to share them with me, and I would see what I could work out with the designer to get them integrated. I usually placed his ideas in our backlog, so he could see that I was listening and that we could get to them if we had time.',
+    'Overall, this experience was meaningful to me because I learned how to handle issues between teammates in a way that made both parties happy. The designer could freely discuss his plans and ideas without being interrupted, and the technical artist was able to share his ideas without feeling ignored. It’s also worth noting that we actually did implement a few of his backlogged items, and players were happy to see those parts in our game. So the backlog wasn’t just for show — we really did integrate some of it once we had time.']],
+   ['Production experience',[
+    'This was my first official role as a producer overseeing a full project (on Tide, I was only producer for part of the project), so there were some things I needed to learn here.',
+    'For project management, I held team standup meetings every morning to see where everyone was at, worked alongside our designer to organize weekly sprints and tasks, and organized a few team meetings to test the build before playtests and to discuss crucial design changes.',
+    'You can view some production samples below.']]],
   samples:[{src:'media/cheese/trello.jpg', cap:'Task board in Trello', wide:true}],
   gallery:['shot1','shot2','shot3'].map(s=>`media/cheese/${s}.jpg`),
   video:{src:'media/cheese/gameplay.mp4',poster:'media/cheese/gameplay-poster.jpg',label:'Gameplay'}},
@@ -439,7 +473,7 @@ const P = [
  {id:'inner-abyss', title:'Inner Abyss', ctx:'University of Utah · Division of Games', role:'Producer · Artist', year:'2025', engine:'gamemaker',
   kind:'Studio project', team:'4 developers', time:'3 months',
   card:'media/abyss/start.jpg', pos:'center', cover:'media/abyss/start.jpg',
-  tags:['Empathy game','Platformer','Pixel art','Mental health'], software:['gamemaker','discord'],
+  tags:['Serious game','Empathy game','Platformer','Pixel art','Mental health'], software:['gamemaker','discord'],
   link:{label:'Play on itch.io',url:'https://wolverine02725.itch.io/inner-abyss'},
   sections:[
    ['About the project',[
@@ -447,20 +481,25 @@ const P = [
     'This was a short three-month project, developed with a small team of four developers: three artists and one programmer.']],
    ['Significance to me',['Pending - need to fill this in later']],
    ['Production experience',[
-    'Light production work. At the time of making this game, I still primarily considered myself an artist; however, I’m pretty OCD, I’m a social butterfly, and I like to know what’s going on, so I did lead the project from start to finish. I primarily did this through Discord — sending tasks and asking for updates. Unfortunately, this project is so old that I don’t have any production snippets.',
-    'Pending - need to finish writing this']]],
+    'Light production work. At the time of making this game, I still primarily considered myself an artist; however, I’m pretty OCD, I’m a social butterfly, and I like to know what’s going on, so I did lead the project from start to finish. I primarily did this through Discord — sending tasks and asking for updates. Unfortunately, this project is so old that I don’t have any production snippets.']]],
   gallery:['social_interactions','run','doors','drown','end_good','end_bad'].map(s=>`media/abyss/${s}.jpg`),
   video:{src:'media/abyss/trailer.mp4',poster:'media/abyss/trailer-poster.jpg',label:'Trailer'}},
 
- {id:'project-logos', title:'Project Logos', ctx:'Traditional Game Development course · University of Utah', role:'3D Artist · Animator', year:'2024', engine:'unity',
+ {id:'project-logos', title:'Project Logos', ctx:'Traditional Game Development course · University of Utah', role:'Lead Artist · 3D Artist', year:'2024', engine:'unity',
   kind:'Studio project', team:'6 developers', time:'',
   card:'media/logos/cover.jpg', pos:'center', cover:'media/logos/cover.jpg',
   tags:['First-person','Shooter','Cyberspace'], software:['unity'],
   link:{label:'Play on itch.io',url:'https://wolverine02725.itch.io/project-logos-2024'},
   sections:[
-   ['About the project',['Pending - need to fill this in later']],
-   ['Significance to me',['Pending - need to fill this in later']],
-   ['Production experience',['Pending - need to fill this in later']]],
+   ['About the project',[
+    'Project Logos was the first game I had the pleasure of making.',
+    'Pending - need to finish writing this']],
+   ['Significance to me',[
+    'This project is important to me because it taught me the basics of how to make a game around your team structure. We had two engineers, two 3D artists, and two 2D artists. Interestingly, one of our engineers was more skilled at making 3D games, while the other had experience with 2D.',
+    'Because our team structure was so evenly split between 2D and 3D, we decided to make a game that combined both elements.',
+    'This worked out fairly well, with the gameplay and workloads evenly split between the 2D and 3D teams. If there was one thing I could change about this project, it would be the 3D environment and the audio. It wouldn’t have been that hard to make either of them just a little bit better, so I wish we had taken that extra time to polish the two.']],
+   ['Production experience',[
+    'Unfortunately, like Inner Abyss, this game is so old that I couldn’t find any production samples. I was the lead artist for this team, meaning it was my job to create a list of all the required assets and dish them out to our artists. As an artist myself, I also took on many of these tasks, creating shaders, character models, interactables, and animations.']]],
   gallery:['start_screen','game_image_1','game_image_3','game_image_4','core','game_image_2','credits'].map(s=>`media/logos/${s}.jpg`)}
 ];
 const TOOLS = [['Unreal Engine','unreal'],['Unity','unity'],['Godot','godot_png'],['Blender','blender'],['Maya','maya'],['Jira','jira'],['Miro','miro'],['Obsidian','obsidian'],['Excel','excel'],['Microsoft 365','microsoft_suite'],['Claude','claude']];
@@ -480,7 +519,7 @@ const ico = k => { const e=ENG[k]; return e.icon ? `<span class="ico"><img src="
 
 document.getElementById('grid').innerHTML = P.map((p,i)=>`
   <button class="card rv" data-i="${i}" aria-label="Open ${esc(p.title)} details">
-    <div class="thumb${p.fit?' fit':''}" style="--bgi:url('${p.card}')"><img src="${p.card}" alt="" loading="lazy" style="object-position:${p.pos}"><span class="open">View project ↗</span></div>
+    <div class="thumb${p.fit?' fit':''}" style="--bgi:url('${p.cardbg||p.card}')"><img src="${p.card}" alt="" loading="lazy" style="object-position:${p.pos}"><span class="open">View project ↗</span></div>
     <div class="meta"><h3>${esc(p.title)}</h3><div class="r">${esc(p.role)}</div>
       <div class="row"><span class="eng">${ico(p.engine)}${esc(ENG[p.engine].name)}</span><span class="yr">${esc(p.year)}</span></div></div>
   </button>`).join('');
@@ -498,7 +537,7 @@ function render(i){
       <div><h4>Project</h4><div class="pills">${[p.kind,p.team,p.time].filter(Boolean).map((t,n)=>`<span class="pill${n?'':' kind'}">${esc(t)}</span>`).join('')}</div></div>
       <div><h4>Tags</h4><div class="pills">${p.tags.map(t=>`<span class="pill">${esc(t)}</span>`).join('')}</div></div>
       <div><h4>Software</h4><div class="pills">${p.software.map(k=>`<span class="sw">${ico(k)}${esc(ENG[k].name)}</span>`).join('')}</div></div>
-      <div><h4>Play / Link</h4>${p.link?`<a class="btn play" href="${p.link.url}" target="_blank" rel="noopener">${esc(p.link.label)} ↗</a>`:`<span class="pill">Internal tool — demo on request</span>`}</div>
+      <div><h4>Play / Link</h4>${p.link?`<a class="btn play" href="${p.link.url}" target="_blank" rel="noopener">${esc(p.link.label)} ↗</a>`:`<p class="nolink">${esc(p.nolink||'Internal tool — demo on request')}</p>`}</div>
     </div></div>
    <div class="cover"><img src="${p.cover}" alt="${esc(p.title)} cover art"></div>
    <div class="mbody">
@@ -506,6 +545,7 @@ function render(i){
      ${(p.samples||p.sheet)?`<h3>Production samples</h3>${p.sheet?sheetBlock(p.sheet):''}${p.samples?`<div class="samples">${p.samples.map((s,k)=>`<figure class="${s.wide?'wide':''}"><button data-k="${k}" aria-label="Enlarge: ${esc(s.cap)}"><img src="${s.src}" alt="${esc(s.cap)}" loading="lazy"></button><figcaption>${esc(s.cap)}</figcaption></figure>`).join('')}</div>`:''}`:''}
      <h3>Screenshots</h3><div class="gal">${p.gallery.map((g,k)=>`<button data-k="${k+(p.samples||[]).length}" aria-label="Enlarge image ${k+1}"><img src="${g}" alt="${esc(p.title)} screenshot ${k+1}" loading="lazy"></button>`).join('')}</div>
      ${p.video?`<h3>${esc(p.video.label)}</h3>${p.video.youtube?yt(p.video):`<video controls playsinline preload="none" poster="${p.video.poster}"><source src="${p.video.src}" type="video/mp4"></video>`}`:''}
+     ${p.videos?`<h3>More footage</h3><div class="samples">${p.videos.map(v=>`<figure><video controls playsinline preload="none" poster="${v.poster}"><source src="${v.src}" type="video/mp4"></video><figcaption>${esc(v.label)}</figcaption></figure>`).join('')}</div>`:''}
    </div>
    <div class="mnav"><button data-go="${(i+P.length-1)%P.length}"><span>← Previous</span>${esc(prev.title)}</button><button data-go="${(i+1)%P.length}"><span>Next →</span>${esc(next.title)}</button></div>`;
   sheet.scrollTop=0;
