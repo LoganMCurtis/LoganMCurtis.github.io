@@ -150,10 +150,23 @@ section.band{padding:clamp(80px,10vw,140px) 0}
 .samples img{width:100%;max-height:420px;object-fit:contain;transition:transform .4s}
 .samples button:hover img{transform:scale(1.02)}
 .samples figcaption{font-size:14px;color:rgba(244,242,238,.6);margin-top:8px}
-.sheetbox{border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.1);background:#fff;margin:6px 0 16px}
-.sheetbox iframe{display:block;width:100%;height:520px;border:0;background:#fff}
-.sheetbar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;padding:12px 16px;background:#1d1e24;font-size:14px;color:rgba(244,242,238,.7)}
-.sheetbar a{color:#fff;font-weight:600}
+.sheetbox{border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.12);background:#1d1e24;margin:6px 0 16px}
+.sheettools{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:10px 12px;background:#1d1e24;font-size:14px}
+.stitle{font-weight:600;color:#f4f2ee}
+.stabs{display:flex;gap:6px}
+.stab,.szoom button{all:unset;box-sizing:border-box;cursor:pointer;font-size:13px;padding:6px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.16);color:rgba(244,242,238,.85);min-height:32px;display:inline-flex;align-items:center}
+.stab:hover,.szoom button:hover{border-color:var(--coral)}
+.stab.on{background:#f4f2ee;color:#15161a;border-color:#f4f2ee}
+.stab:focus-visible,.szoom button:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.szoom{display:flex;align-items:center;gap:6px;margin-left:auto}
+.szoom button[data-z="-"],.szoom button[data-z="+"]{width:32px;justify-content:center;padding:0;font-size:17px}
+.zl{min-width:44px;text-align:center;font-variant-numeric:tabular-nums;color:rgba(244,242,238,.7);font-size:13px}
+.slinks{display:flex;gap:14px}.slinks a{color:#fff;font-weight:600;font-size:13px}
+.sheetview{position:relative;height:560px;overflow:hidden;background:#fff}
+.sheetview iframe{display:block;border:0;background:#fff;transform-origin:0 0;width:100%;height:100%}
+.shint{margin:0!important;padding:8px 12px;font-size:13px;color:rgba(244,242,238,.6)!important;background:#1d1e24}
+.sheetbox.full{position:fixed;inset:14px;z-index:140;margin:0;display:flex;flex-direction:column;box-shadow:0 30px 80px rgba(0,0,0,.7)}
+.sheetbox.full .sheetview{flex:1;height:auto}
 .nolink{margin:0;font-size:14px;color:rgba(244,242,238,.75);line-height:1.45}
 .pill.kind{background:var(--coral);border-color:var(--coral);color:#fff}
 .gal button{all:unset;cursor:zoom-in;display:block;margin:0 0 12px;break-inside:avoid;border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,.08)}
@@ -225,7 +238,7 @@ footer{margin-top:90px;padding-top:22px;border-top:1px solid var(--line);display
 }
 @media (max-width:600px){
   .grid{grid-template-columns:1fr}.facts{grid-template-columns:1fr}.samples{grid-template-columns:1fr}
-  .sheetbox iframe{height:420px}
+  .sheetview{height:440px}.szoom{margin-left:0}
   .brand .nm{display:none}nav a{padding:10px 11px}
   .tl li{grid-template-columns:1fr;gap:4px}
   .modal{padding:0}.sheet{border-radius:0;min-height:100%}
@@ -393,9 +406,8 @@ const P = [
    ['Production experience',[
     'Production-wise, this project was a unique experience for me, as it was my first time working with another producer. We both consider ourselves to be more “people” producers, but I am also comfortable with documentation and tracking, so I took more of a “process” role on this project. That being said, my partner was sick for two weeks during development, so I also handled his role for a short time.',
     'Production-related tasks included task tracking via Obsidian and my Production Bot (see the Production Bot project for more details), managing the timeline, checking in with individual teammates and groups, scheduling meeting times, and organizing team events. Team events were a casual way for us to break down the walls between team members, giving them more confidence to collaborate with one another.']]],
+  sheet:{label:'Timeline & RACI (Excel)', tabs:[{name:'Timeline',src:'media/franken/sheet-timeline.html'},{name:'RACI',src:'media/franken/sheet-raci.html'}], file:'media/franken/Rapid3_Timeline.xlsx'},
   samples:[
-   {src:'media/franken/timeline.jpg', cap:'Eight-week milestone plan', wide:true},
-   {src:'media/franken/raci.jpg', cap:'RACI matrix: who owned what', wide:true},
    {src:'media/franken/discord_weekly.jpg', cap:'Weekly summary to the team', wide:true},
    {src:'media/franken/discord_playable.jpg', cap:'Planning the first full playthrough'},
    {src:'media/franken/discord_tasks.jpg', cap:'Last-minute task list before launch'},
@@ -511,10 +523,31 @@ const framed = (()=>{try{return window.self!==window.top}catch(e){return true}})
 const yt = v => { const url=`https://www.youtube.com/watch?v=${v.youtube}`;
   return `<${framed?`a href="${url}" target="_blank" rel="noopener"`:`button data-yt="${v.youtube}"`} class="ytf" aria-label="Play ${esc(v.label)}"><img src="${v.poster}" alt="" loading="lazy"><span class="ytp"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M8 5v14l11-7z" fill="#fff"/></svg></span><span class="ytl">${framed?'Watch on YouTube ↗':'Play '+esc(v.label.toLowerCase())}</span></${framed?'a':'button'}>
   <p class="ytlink"><a href="${url}" target="_blank" rel="noopener">Watch on YouTube ↗</a></p>`; };
-/* Google Sheet embed: an interactive view with its tabs; framed previews block other sites, so they get the link only */
-const sheetBlock = sh => { const url=`https://docs.google.com/spreadsheets/d/${sh.id}/edit?usp=sharing`;
-  return `<div class="sheetbox">${framed?'':`<iframe src="https://docs.google.com/spreadsheets/d/${sh.id}/htmlview?widget=true" title="${esc(sh.label)}" loading="lazy"></iframe>`}
-  <div class="sheetbar"><span>${esc(sh.label)}${framed?'':' · use the tabs at the bottom to switch sheets'}</span><a href="${url}" target="_blank" rel="noopener">Open full sheet ↗</a></div></div>`; };
+/* Spreadsheet viewer: tabs, zoom (−, +, Fit) and full screen.
+   sh.id = a Google Sheet (its own tabs live inside it); sh.tabs = local sheet pages; sh.file = a download.
+   Framed previews block Google, so there it shows the link only. */
+const sheetBlock = sh => {
+  const g = !!sh.id, open = g ? `https://docs.google.com/spreadsheets/d/${sh.id}/edit?usp=sharing` : sh.tabs[0].src;
+  const src = g ? `https://docs.google.com/spreadsheets/d/${sh.id}/htmlview?widget=true` : sh.tabs[0].src;
+  if (g && framed) return `<div class="sheetbox"><div class="sheettools"><span class="stitle">${esc(sh.label)}</span><a class="sopen" href="${open}" target="_blank" rel="noopener">Open full sheet ↗</a></div></div>`;
+  return `<div class="sheetbox" data-g="${g?1:0}">
+   <div class="sheettools"><span class="stitle">${esc(sh.label)}</span>
+    ${g?'':`<div class="stabs">${sh.tabs.map((t,k)=>`<button class="stab${k?'':' on'}" data-tab="${t.src}">${esc(t.name)}</button>`).join('')}</div>`}
+    <div class="szoom"><button data-z="-" aria-label="Zoom out">−</button><span class="zl">Fit</span><button data-z="+" aria-label="Zoom in">+</button><button data-z="fit">Fit</button><button data-z="full" class="sfull">Full screen</button></div>
+    <span class="slinks">${sh.file&&!framed?`<a href="${sh.file}" download>Download .xlsx</a>`:''}<a class="sopen" href="${open}" target="_blank" rel="noopener">Open in new tab ↗</a></span></div>
+   <div class="sheetview"><iframe src="${src}" title="${esc(sh.label)}" loading="lazy"></iframe></div>
+   ${g?'<p class="shint">Use the tabs at the bottom of the sheet to switch pages.</p>':''}</div>`; };
+/* zoom: scale the framed sheet; "fit" = whole width visible (Google sheets can't be measured, so they get a zoomed-out preset) */
+function sheetZoom(box, z){
+  const fr=box.querySelector('iframe'), vw=box.querySelector('.sheetview'); if(!fr) return;
+  let s=+box.dataset.s||0;
+  if(z==='fit'||!s){ if(box.dataset.g==='1') s=0.6; else { try{ const d=fr.contentDocument, t=d.querySelector('table'), w=t?t.offsetWidth+20:d.documentElement.scrollWidth; s=Math.min(1,(vw.clientWidth-4)/Math.max(w,1)); }catch(e){ s=0.6; } } box.dataset.mode='fit'; }
+  if(z==='+'){ s=Math.min(1.5,s+0.1); box.dataset.mode=''; } if(z==='-'){ s=Math.max(0.25,s-0.1); box.dataset.mode=''; }
+  box.dataset.s=s; fr.style.width=(vw.clientWidth/s)+'px'; fr.style.height=(vw.clientHeight/s)+'px'; fr.style.transform=`scale(${s})`;
+  box.querySelector('.zl').textContent=Math.round(s*100)+'%';
+}
+function initSheets(root){ root.querySelectorAll('.sheetbox iframe').forEach(fr=>{ const box=fr.closest('.sheetbox'); fr.addEventListener('load',()=>{ box.dataset.s=''; sheetZoom(box,'fit'); }); sheetZoom(box,'fit'); }); }
+addEventListener('resize',()=>document.querySelectorAll('.sheetbox[data-s]').forEach(b=>sheetZoom(b, b.dataset.mode==='fit'?'fit':'')));
 const ico = k => { const e=ENG[k]; return e.icon ? `<span class="ico"><img src="${e.icon}" alt=""></span>` : `<span class="ico txt">${esc(e.txt)}</span>`; };
 
 document.getElementById('grid').innerHTML = P.map((p,i)=>`
@@ -548,7 +581,7 @@ function render(i){
      ${p.videos?`<h3>More footage</h3><div class="samples">${p.videos.map(v=>`<figure><video controls playsinline preload="none" poster="${v.poster}"><source src="${v.src}" type="video/mp4"></video><figcaption>${esc(v.label)}</figcaption></figure>`).join('')}</div>`:''}
    </div>
    <div class="mnav"><button data-go="${(i+P.length-1)%P.length}"><span>← Previous</span>${esc(prev.title)}</button><button data-go="${(i+1)%P.length}"><span>Next →</span>${esc(next.title)}</button></div>`;
-  sheet.scrollTop=0;
+  sheet.scrollTop=0; initSheets(sheet);
 }
 function openP(i,push=true){
   if(cur<0) lastFocus=document.activeElement;
@@ -566,6 +599,8 @@ document.getElementById('grid').addEventListener('click',e=>{const c=e.target.cl
 modal.addEventListener('click',e=>{
   if(e.target===modal||e.target.closest('.x')) return closeP();
   const g=e.target.closest('[data-go]'); if(g) return openP(+g.dataset.go);
+  const tb=e.target.closest('[data-tab]'); if(tb){ const box=tb.closest('.sheetbox'); box.querySelectorAll('.stab').forEach(x=>x.classList.toggle('on',x===tb)); box.querySelector('iframe').src=tb.dataset.tab; box.querySelector('.sopen').href=tb.dataset.tab; return; }
+  const zb=e.target.closest('[data-z]'); if(zb){ const box=zb.closest('.sheetbox'); if(zb.dataset.z==='full'){ const on=box.classList.toggle('full'); zb.textContent=on?'Exit full screen':'Full screen'; requestAnimationFrame(()=>sheetZoom(box, box.dataset.mode==='fit'?'fit':'')); } else sheetZoom(box, zb.dataset.z); return; }
   const k=e.target.closest('.gal button,.samples button'); if(k) return openLB(+k.dataset.k);
   const y=e.target.closest('[data-yt]'); if(y){ const w=document.createElement('div'); w.className='ytw'; w.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${y.dataset.yt}?autoplay=1&rel=0" title="Trailer" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`; y.replaceWith(w); }
 });
@@ -578,6 +613,7 @@ function closeLB(){lb.classList.remove('show')}
 lb.addEventListener('click',e=>{ if(e.target.closest('.lp')){li--;showLB()} else if(e.target.closest('.ln')){li++;showLB()} else if(e.target!==lbimg) closeLB(); });
 document.addEventListener('keydown',e=>{
   if(lb.classList.contains('show')){ if(e.key==='Escape')closeLB(); if(e.key==='ArrowLeft'){li--;showLB()} if(e.key==='ArrowRight'){li++;showLB()} return; }
+  const fb=document.querySelector('.sheetbox.full'); if(fb&&e.key==='Escape'){ fb.classList.remove('full'); fb.querySelector('.sfull').textContent='Full screen'; sheetZoom(fb, fb.dataset.mode==='fit'?'fit':''); return; }
   if(cur>=0){ if(e.key==='Escape')closeP();
     if(e.key==='Tab'){const f=[...sheet.querySelectorAll('button,a,video')]; if(!f.length)return; const a=f[0],z=f[f.length-1];
       if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()} else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}}
